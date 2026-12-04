@@ -88,7 +88,7 @@ I’m **Emmanuel Saleem**, a Full-Stack Software Engineer from Pakistan 🇵🇰
 **Cloud & Tools**
 
 <p>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="AWS" title="AWS" width="42" height="42" />
+  <img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="AWS" title="AWS" width="42" height="42" />
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker" title="Docker" width="42" height="42" />
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="Linux" title="Linux" width="42" height="42" />
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg" alt="Nginx" title="Nginx" width="42" height="42" />
@@ -105,8 +105,8 @@ I’m **Emmanuel Saleem**, a Full-Stack Software Engineer from Pakistan 🇵🇰
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=es-77&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true" alt="GitHub Stats" height="165" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=es-77&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Top Languages" height="165" />
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=es-77&theme=tokyonight" alt="GitHub Stats" height="165" />
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=es-77&theme=tokyonight" alt="Top Languages" height="165" />
 
 <img src="https://streak-stats.demolab.com?user=es-77&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
 
@@ -116,7 +116,7 @@ I’m **Emmanuel Saleem**, a Full-Stack Software Engineer from Pakistan 🇵🇰
 
 </div>
 
-> 🔗 *Live contribution graph, streaks, and language breakdown — powered by [github-readme-stats](https://github.com/anuraghazra/github-readme-stats) and [github-profile-summary-cards](https://github.com/vn7n24fzkq/github-profile-summary-cards).*
+> 🔗 *Live contribution graph, streaks, trophies, and language breakdown — powered by [github-profile-summary-cards](https://github.com/vn7n24fzkq/github-profile-summary-cards), [github-readme-streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats), and [github-profile-trophy](https://github.com/ryo-ma/github-profile-trophy).*
 
 ---
 
@@ -202,6 +202,37 @@ export default function Login() {
 
 ---
 
+## 🌍 Open-Source Contributions
+
+> 🤝 Bug fixes, tooling, tests, and documentation improvements contributed to open-source repositories across GitHub.
+
+### ✅ Merged
+
+| Repository | Pull Request | Contribution |
+|---|---|---|
+| [**chrisryugj/kordoc**](https://github.com/chrisryugj/kordoc) | [#268](https://github.com/chrisryugj/kordoc/pull/268) | Verify built CLI and library `VERSION` match `package.json` |
+| [**prapaa-ai/agav**](https://github.com/prapaa-ai/agav) | [#1086](https://github.com/prapaa-ai/agav/pull/1086) | Add `index_only` option to `read_notebook` |
+
+### 🔄 Active Pull Requests
+
+| Repository | Pull Request | Contribution |
+|---|---|---|
+| [**apache/airflow**](https://github.com/apache/airflow) | [#78070](https://github.com/apache/airflow/pull/78070) | Match `ForbiddenWarningsPlugin` exclusions across per-distribution node IDs |
+| [**vercel-labs/skills**](https://github.com/vercel-labs/skills) | [#2957](https://github.com/vercel-labs/skills/pull/2957) | Avoid keeping canonical skill when canonical-path agents are targeted |
+| [**tradermonty/claude-trading-skills**](https://github.com/tradermonty/claude-trading-skills) | [#955](https://github.com/tradermonty/claude-trading-skills/pull/955) | Add McCabe complexity ratchet at `max-complexity = 20` |
+| [**mvanhorn/last30days-skill**](https://github.com/mvanhorn/last30days-skill) | [#1824](https://github.com/mvanhorn/last30days-skill/pull/1824) | Relax multi-word X keyword queries on zero results |
+| [**coreyhaines31/marketingskills**](https://github.com/coreyhaines31/marketingskills) | [#1108](https://github.com/coreyhaines31/marketingskills/pull/1108) | Prohibit fabricating meeting times and booking links in `cold-email` |
+| [**agentscope-ai/agentscope**](https://github.com/agentscope-ai/agentscope) | [#4536](https://github.com/agentscope-ai/agentscope/pull/4536) | Keep partially confirmed `GoalPipeline` participants parked |
+| [**SWE-agent/mini-swe-agent**](https://github.com/SWE-agent/mini-swe-agent) | [#1074](https://github.com/SWE-agent/mini-swe-agent/pull/1074) | Kill in-container process group on Docker command timeout |
+| [**phone-harness/phone-harness**](https://github.com/phone-harness/phone-harness) | [#233](https://github.com/phone-harness/phone-harness/pull/233) | Validate `doctor` platform across subcommand and `--doctor` flag |
+| [**mautic/mautic**](https://github.com/mautic/mautic) | [#18473](https://github.com/mautic/mautic/pull/18473) | Fix broken links to `.github/CONTRIBUTING.md` in `MAINTAINERS.md` |
+| [**appwrite/appwrite**](https://github.com/appwrite/appwrite) | [#16494](https://github.com/appwrite/appwrite/pull/16494) | Fix broken link to `.github/scripts/changes.mjs` |
+| [**Tracer-Cloud/opensre**](https://github.com/Tracer-Cloud/opensre) | [#7181](https://github.com/Tracer-Cloud/opensre/pull/7181) | Remove stale link to deleted `PERSISTENCE.md` |
+| [**zhouxiaoka/autoclip**](https://github.com/zhouxiaoka/autoclip) | [#795](https://github.com/zhouxiaoka/autoclip/pull/795) | Fix broken links to `docs/DOCKER.md` and `docs/STARTUP_GUIDE.md` |
+| [**A-poc/RedTeam-Tools**](https://github.com/A-poc/RedTeam-Tools) | [#23](https://github.com/A-poc/RedTeam-Tools/pull/23) | Remove duplicate `WMIOps` TOC entry and close `goshs` `</li>` tag |
+
+---
+
 ## 📱 Android Apps on Google Play
 
 > 🎓 Companion mobile apps for my **School / College / University ERP** — published under **Next Gen Service**.
@@ -256,8 +287,6 @@ I write about Laravel, SaaS architecture, real-time apps, automation, and what I
 <a href="https://dev.to/emmanuel_saleem_46200ad37"><img src="https://img.shields.io/badge/DEV-emmanuel__saleem-0A0A0A?style=for-the-badge&logo=devdotto&logoColor=white" alt="DEV Community" /></a>
 <a href="https://www.linkedin.com/in/es77"><img src="https://img.shields.io/badge/LinkedIn-es77-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 <a href="https://packagist.org/packages/emmanuelsaleem/"><img src="https://img.shields.io/badge/Packagist-emmanuelsaleem-F28D1A?style=for-the-badge&logo=packagist&logoColor=white" alt="Packagist" /></a>
-<!-- Add your email: -->
-<!-- <a href="mailto:YOUR-EMAIL"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a> -->
 
 **💡 Have a SaaS idea, a billing headache, or a workflow to automate? Open an issue on any repo or reach out — I reply fast.**
 
