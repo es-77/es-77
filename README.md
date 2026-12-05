@@ -218,6 +218,9 @@ export default function Login() {
 
 | Repository | Pull Request | Contribution |
 |---|---|---|
+| [**langchain-ai/langgraphjs**](https://github.com/langchain-ai/langgraphjs) | [#3540](https://github.com/langchain-ai/langgraphjs/pull/3540) | Bind concurrent subagent numeric suffix namespaces in `SubagentDiscovery` |
+| [**langchain-ai/langchainjs**](https://github.com/langchain-ai/langchainjs) | [#12452](https://github.com/langchain-ai/langchainjs/pull/12452) | Forward `fetch` and `maxBufferSize` to `@modelcontextprotocol/client` transports in `mcp-adapters` |
+| [**laravel/go-framework**](https://github.com/laravel/go-framework) | [#505](https://github.com/laravel/go-framework/pull/505) | Add `Field.Submitted()` to read raw request input by exact path segments |
 | [**laravel/rust-framework**](https://github.com/laravel/rust-framework) | [#926](https://github.com/laravel/rust-framework/pull/926) | Add case-sensitive `starts_with`, `ends_with`, and `contains` literal matchers across database backends |
 | [**laravel/framework**](https://github.com/laravel/framework) | [#62770](https://github.com/laravel/framework/pull/62770) | Preserve foreground scheduled command exit codes when teeing output on Laravel Cloud |
 | [**vercel-labs/agent-browser**](https://github.com/vercel-labs/agent-browser) | [#2867](https://github.com/vercel-labs/agent-browser/pull/2867) | Enable `--capture` flow in place on attached CDP sessions |
