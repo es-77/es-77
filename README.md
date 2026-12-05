@@ -210,6 +210,7 @@ export default function Login() {
 
 | Repository | Pull Request | Contribution |
 |---|---|---|
+| [**tradermonty/claude-trading-skills**](https://github.com/tradermonty/claude-trading-skills) | [#955](https://github.com/tradermonty/claude-trading-skills/pull/955) | Add McCabe complexity ratchet at `max-complexity = 20` |
 | [**chrisryugj/kordoc**](https://github.com/chrisryugj/kordoc) | [#268](https://github.com/chrisryugj/kordoc/pull/268) | Verify built CLI and library `VERSION` match `package.json` |
 | [**prapaa-ai/agav**](https://github.com/prapaa-ai/agav) | [#1086](https://github.com/prapaa-ai/agav/pull/1086) | Add `index_only` option to `read_notebook` |
 
@@ -217,9 +218,13 @@ export default function Login() {
 
 | Repository | Pull Request | Contribution |
 |---|---|---|
+| [**laravel/rust-framework**](https://github.com/laravel/rust-framework) | [#926](https://github.com/laravel/rust-framework/pull/926) | Add case-sensitive `starts_with`, `ends_with`, and `contains` literal matchers across database backends |
+| [**laravel/framework**](https://github.com/laravel/framework) | [#62770](https://github.com/laravel/framework/pull/62770) | Preserve foreground scheduled command exit codes when teeing output on Laravel Cloud |
+| [**vercel-labs/agent-browser**](https://github.com/vercel-labs/agent-browser) | [#2867](https://github.com/vercel-labs/agent-browser/pull/2867) | Enable `--capture` flow in place on attached CDP sessions |
+| [**zzet/gortex**](https://github.com/zzet/gortex) | [#1934](https://github.com/zzet/gortex/pull/1934) | Recommend `workspace_admin` reindex command in upgrade follow-ups |
+| [**jez500/pricebuddy**](https://github.com/jez500/pricebuddy) | [#310](https://github.com/jez500/pricebuddy/pull/310) | Apply scraper options and store cookies in `ProductSourceSearchService` |
 | [**apache/airflow**](https://github.com/apache/airflow) | [#78070](https://github.com/apache/airflow/pull/78070) | Match `ForbiddenWarningsPlugin` exclusions across per-distribution node IDs |
 | [**vercel-labs/skills**](https://github.com/vercel-labs/skills) | [#2957](https://github.com/vercel-labs/skills/pull/2957) | Avoid keeping canonical skill when canonical-path agents are targeted |
-| [**tradermonty/claude-trading-skills**](https://github.com/tradermonty/claude-trading-skills) | [#955](https://github.com/tradermonty/claude-trading-skills/pull/955) | Add McCabe complexity ratchet at `max-complexity = 20` |
 | [**mvanhorn/last30days-skill**](https://github.com/mvanhorn/last30days-skill) | [#1824](https://github.com/mvanhorn/last30days-skill/pull/1824) | Relax multi-word X keyword queries on zero results |
 | [**coreyhaines31/marketingskills**](https://github.com/coreyhaines31/marketingskills) | [#1108](https://github.com/coreyhaines31/marketingskills/pull/1108) | Prohibit fabricating meeting times and booking links in `cold-email` |
 | [**agentscope-ai/agentscope**](https://github.com/agentscope-ai/agentscope) | [#4536](https://github.com/agentscope-ai/agentscope/pull/4536) | Keep partially confirmed `GoalPipeline` participants parked |
@@ -228,7 +233,6 @@ export default function Login() {
 | [**mautic/mautic**](https://github.com/mautic/mautic) | [#18473](https://github.com/mautic/mautic/pull/18473) | Fix broken links to `.github/CONTRIBUTING.md` in `MAINTAINERS.md` |
 | [**appwrite/appwrite**](https://github.com/appwrite/appwrite) | [#16494](https://github.com/appwrite/appwrite/pull/16494) | Fix broken link to `.github/scripts/changes.mjs` |
 | [**Tracer-Cloud/opensre**](https://github.com/Tracer-Cloud/opensre) | [#7181](https://github.com/Tracer-Cloud/opensre/pull/7181) | Remove stale link to deleted `PERSISTENCE.md` |
-| [**zhouxiaoka/autoclip**](https://github.com/zhouxiaoka/autoclip) | [#795](https://github.com/zhouxiaoka/autoclip/pull/795) | Fix broken links to `docs/DOCKER.md` and `docs/STARTUP_GUIDE.md` |
 | [**A-poc/RedTeam-Tools**](https://github.com/A-poc/RedTeam-Tools) | [#23](https://github.com/A-poc/RedTeam-Tools/pull/23) | Remove duplicate `WMIOps` TOC entry and close `goshs` `</li>` tag |
 
 ---
