@@ -208,34 +208,48 @@ export default function Login() {
 
 ### ✅ Merged
 
-| Repository | Pull Request | Contribution |
-|---|---|---|
-| [**zzet/gortex**](https://github.com/zzet/gortex) | [#1934](https://github.com/zzet/gortex/pull/1934) | Recommend `workspace_admin` reindex command in upgrade follow-ups |
-| [**tradermonty/claude-trading-skills**](https://github.com/tradermonty/claude-trading-skills) | [#955](https://github.com/tradermonty/claude-trading-skills/pull/955) | Add McCabe complexity ratchet at `max-complexity = 20` |
-| [**chrisryugj/kordoc**](https://github.com/chrisryugj/kordoc) | [#268](https://github.com/chrisryugj/kordoc/pull/268) | Verify built CLI and library `VERSION` match `package.json` |
-| [**prapaa-ai/agav**](https://github.com/prapaa-ai/agav) | [#1086](https://github.com/prapaa-ai/agav/pull/1086) | Add `index_only` option to `read_notebook` |
+| Repository | Pull Request | Contribution | Status |
+|---|---|---|---|
+| [**vercel-labs/skills**](https://github.com/vercel-labs/skills) | [#2957](https://github.com/vercel-labs/skills/pull/2957) | Avoid keeping canonical skill when canonical-path agents are targeted | `Merged` |
+| [**zzet/gortex**](https://github.com/zzet/gortex) | [#1934](https://github.com/zzet/gortex/pull/1934) | Recommend `workspace_admin` reindex command in upgrade follow-ups | `Merged` |
+| [**tradermonty/claude-trading-skills**](https://github.com/tradermonty/claude-trading-skills) | [#955](https://github.com/tradermonty/claude-trading-skills/pull/955) | Add McCabe complexity ratchet at `max-complexity = 20` | `Merged` |
+| [**chrisryugj/kordoc**](https://github.com/chrisryugj/kordoc) | [#268](https://github.com/chrisryugj/kordoc/pull/268) | Verify built CLI and library `VERSION` match `package.json` | `Merged` |
+| [**prapaa-ai/agav**](https://github.com/prapaa-ai/agav) | [#1086](https://github.com/prapaa-ai/agav/pull/1086) | Add `index_only` option to `read_notebook` | `Merged` |
 
 ### 🔄 Active Pull Requests
 
-| Repository | Pull Request | Contribution |
-|---|---|---|
-| [**langchain-ai/langgraphjs**](https://github.com/langchain-ai/langgraphjs) | [#3540](https://github.com/langchain-ai/langgraphjs/pull/3540) | Bind concurrent subagent numeric suffix namespaces in `SubagentDiscovery` |
-| [**langchain-ai/langchainjs**](https://github.com/langchain-ai/langchainjs) | [#12452](https://github.com/langchain-ai/langchainjs/pull/12452) | Forward `fetch` and `maxBufferSize` to `@modelcontextprotocol/client` transports in `mcp-adapters` |
-| [**laravel/go-framework**](https://github.com/laravel/go-framework) | [#505](https://github.com/laravel/go-framework/pull/505) | Add `Field.Submitted()` to read raw request input by exact path segments |
-| [**laravel/rust-framework**](https://github.com/laravel/rust-framework) | [#926](https://github.com/laravel/rust-framework/pull/926) | Add case-sensitive `starts_with`, `ends_with`, and `contains` literal matchers across database backends |
-| [**vercel-labs/agent-browser**](https://github.com/vercel-labs/agent-browser) | [#2867](https://github.com/vercel-labs/agent-browser/pull/2867) | Enable `--capture` flow in place on attached CDP sessions |
-| [**jez500/pricebuddy**](https://github.com/jez500/pricebuddy) | [#310](https://github.com/jez500/pricebuddy/pull/310) | Apply scraper options and store cookies in `ProductSourceSearchService` |
-| [**apache/airflow**](https://github.com/apache/airflow) | [#78070](https://github.com/apache/airflow/pull/78070) | Match `ForbiddenWarningsPlugin` exclusions across per-distribution node IDs |
-| [**vercel-labs/skills**](https://github.com/vercel-labs/skills) | [#2957](https://github.com/vercel-labs/skills/pull/2957) | Avoid keeping canonical skill when canonical-path agents are targeted |
-| [**mvanhorn/last30days-skill**](https://github.com/mvanhorn/last30days-skill) | [#1824](https://github.com/mvanhorn/last30days-skill/pull/1824) | Relax multi-word X keyword queries on zero results |
-| [**coreyhaines31/marketingskills**](https://github.com/coreyhaines31/marketingskills) | [#1108](https://github.com/coreyhaines31/marketingskills/pull/1108) | Prohibit fabricating meeting times and booking links in `cold-email` |
-| [**agentscope-ai/agentscope**](https://github.com/agentscope-ai/agentscope) | [#4536](https://github.com/agentscope-ai/agentscope/pull/4536) | Keep partially confirmed `GoalPipeline` participants parked |
-| [**SWE-agent/mini-swe-agent**](https://github.com/SWE-agent/mini-swe-agent) | [#1074](https://github.com/SWE-agent/mini-swe-agent/pull/1074) | Kill in-container process group on Docker command timeout |
-| [**phone-harness/phone-harness**](https://github.com/phone-harness/phone-harness) | [#233](https://github.com/phone-harness/phone-harness/pull/233) | Validate `doctor` platform across subcommand and `--doctor` flag |
-| [**mautic/mautic**](https://github.com/mautic/mautic) | [#18473](https://github.com/mautic/mautic/pull/18473) | Fix broken links to `.github/CONTRIBUTING.md` in `MAINTAINERS.md` |
-| [**appwrite/appwrite**](https://github.com/appwrite/appwrite) | [#16494](https://github.com/appwrite/appwrite/pull/16494) | Fix broken link to `.github/scripts/changes.mjs` |
-| [**Tracer-Cloud/opensre**](https://github.com/Tracer-Cloud/opensre) | [#7181](https://github.com/Tracer-Cloud/opensre/pull/7181) | Remove stale link to deleted `PERSISTENCE.md` |
-| [**A-poc/RedTeam-Tools**](https://github.com/A-poc/RedTeam-Tools) | [#23](https://github.com/A-poc/RedTeam-Tools/pull/23) | Remove duplicate `WMIOps` TOC entry and close `goshs` `</li>` tag |
+| Repository | Pull Request | Contribution | Status |
+|---|---|---|---|
+| [**laravel/framework**](https://github.com/laravel/framework) | [#62787](https://github.com/laravel/framework/pull/62787) | Fix `@aware` resolving distant ancestor data over nearest parent component | `Open · CI Passing` |
+| [**mvanhorn/last30days-skill**](https://github.com/mvanhorn/last30days-skill) | [#1824](https://github.com/mvanhorn/last30days-skill/pull/1824) | Relax multi-word X keyword queries on zero results | `Open · CI Passing` |
+| [**langchain-ai/langgraphjs**](https://github.com/langchain-ai/langgraphjs) | [#3540](https://github.com/langchain-ai/langgraphjs/pull/3540) | Bind concurrent subagent numeric suffix namespaces in `SubagentDiscovery` | `Open · CI Passing` |
+| [**langchain-ai/langchainjs**](https://github.com/langchain-ai/langchainjs) | [#12452](https://github.com/langchain-ai/langchainjs/pull/12452) | Forward `fetch` and `maxBufferSize` to `@modelcontextprotocol/client` transports in `mcp-adapters` | `Open · CI Passing` |
+| [**laravel/go-framework**](https://github.com/laravel/go-framework) | [#505](https://github.com/laravel/go-framework/pull/505) | Add `Field.Submitted()` to read raw request input by exact path segments | `Open · Awaiting Review` |
+| [**laravel/rust-framework**](https://github.com/laravel/rust-framework) | [#926](https://github.com/laravel/rust-framework/pull/926) | Add case-sensitive `starts_with`, `ends_with`, and `contains` literal matchers across database backends | `Open · Awaiting Review` |
+| [**vercel-labs/agent-browser**](https://github.com/vercel-labs/agent-browser) | [#2867](https://github.com/vercel-labs/agent-browser/pull/2867) | Enable `--capture` flow in place on attached CDP sessions | `Open · CI Failing` |
+| [**jez500/pricebuddy**](https://github.com/jez500/pricebuddy) | [#310](https://github.com/jez500/pricebuddy/pull/310) | Apply scraper options and store cookies in `ProductSourceSearchService` | `Open · Review Findings` |
+| [**apache/airflow**](https://github.com/apache/airflow) | [#78070](https://github.com/apache/airflow/pull/78070) | Match `ForbiddenWarningsPlugin` exclusions across per-distribution node IDs | `Open · Pending CI Approval` |
+| [**coreyhaines31/marketingskills**](https://github.com/coreyhaines31/marketingskills) | [#1108](https://github.com/coreyhaines31/marketingskills/pull/1108) | Prohibit fabricating meeting times and booking links in `cold-email` | `Open · Merge Conflict` |
+| [**agentscope-ai/agentscope**](https://github.com/agentscope-ai/agentscope) | [#4536](https://github.com/agentscope-ai/agentscope/pull/4536) | Keep partially confirmed `GoalPipeline` participants parked | `Open · Awaiting Review` |
+| [**SWE-agent/mini-swe-agent**](https://github.com/SWE-agent/mini-swe-agent) | [#1074](https://github.com/SWE-agent/mini-swe-agent/pull/1074) | Kill in-container process group on Docker command timeout | `Open · CI Passing` |
+| [**phone-harness/phone-harness**](https://github.com/phone-harness/phone-harness) | [#233](https://github.com/phone-harness/phone-harness/pull/233) | Validate `doctor` platform across subcommand and `--doctor` flag | `Open · Awaiting Review` |
+| [**mautic/mautic**](https://github.com/mautic/mautic) | [#18473](https://github.com/mautic/mautic/pull/18473) | Fix broken links to `.github/CONTRIBUTING.md` in `MAINTAINERS.md` | `Open · Behind Base` |
+| [**appwrite/appwrite**](https://github.com/appwrite/appwrite) | [#16494](https://github.com/appwrite/appwrite/pull/16494) | Fix broken link to `.github/scripts/changes.mjs` | `Open · CI Passing` |
+| [**Tracer-Cloud/opensre**](https://github.com/Tracer-Cloud/opensre) | [#7181](https://github.com/Tracer-Cloud/opensre/pull/7181) | Remove stale link to deleted `PERSISTENCE.md` | `Open · CI Passing` |
+| [**A-poc/RedTeam-Tools**](https://github.com/A-poc/RedTeam-Tools) | [#23](https://github.com/A-poc/RedTeam-Tools/pull/23) | Remove duplicate `WMIOps` TOC entry and close `goshs` `</li>` tag | `Open · Awaiting Review` |
+
+<details>
+<summary>🗄️ <b>Closed Pull Requests</b> (5)</summary>
+
+| Repository | Pull Request | Contribution | Status |
+|---|---|---|---|
+| [**laravel/framework**](https://github.com/laravel/framework) | [#62770](https://github.com/laravel/framework/pull/62770) | Preserve exit code for foreground scheduled commands on Laravel Cloud | `Closed` |
+| [**zhouxiaoka/autoclip**](https://github.com/zhouxiaoka/autoclip) | [#795](https://github.com/zhouxiaoka/autoclip/pull/795) | Fix broken links to `docs/DOCKER.md` and `docs/STARTUP_GUIDE.md` | `Closed` |
+| [**sveltejs/svelte**](https://github.com/sveltejs/svelte) | [#19560](https://github.com/sveltejs/svelte/pull/19560) | Keep active batch when `{#await}` resolves synchronous thenable | `Closed` |
+| [**grokability/snipe-it**](https://github.com/grokability/snipe-it) | [#20214](https://github.com/grokability/snipe-it/pull/20214) | Fix malformed features Markdown link | `Closed` |
+| [**Imbad0202/academic-research-skills**](https://github.com/Imbad0202/academic-research-skills) | [#1226](https://github.com/Imbad0202/academic-research-skills/pull/1226) | Fix broken relative links in literature corpus adapters plan | `Closed` |
+
+</details>
 
 ---
 
