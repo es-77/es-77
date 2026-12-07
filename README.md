@@ -204,7 +204,14 @@ export default function Login() {
 
 ## 🌍 Open-Source Contributions
 
-> 🤝 Bug fixes, tooling, tests, and documentation improvements contributed to open-source repositories across GitHub.
+🤝 Bug fixes, tooling, tests, and documentation improvements contributed to open-source repositories across GitHub.
+
+<a href="https://github.com/es-77?tab=repositories">
+  <img src="assets/open-source-board.svg" alt="Kanban board of my open-source pull requests: 5 merged, 17 open, 5 closed" width="100%">
+</a>
+
+<details>
+<summary>📋 View all pull requests as a list (with links)</summary>
 
 ### ✅ Merged
 
@@ -238,8 +245,7 @@ export default function Login() {
 | [**Tracer-Cloud/opensre**](https://github.com/Tracer-Cloud/opensre) | [#7181](https://github.com/Tracer-Cloud/opensre/pull/7181) | Remove stale link to deleted `PERSISTENCE.md` | `Open · CI Passing` |
 | [**A-poc/RedTeam-Tools**](https://github.com/A-poc/RedTeam-Tools) | [#23](https://github.com/A-poc/RedTeam-Tools/pull/23) | Remove duplicate `WMIOps` TOC entry and close `goshs` `</li>` tag | `Open · Awaiting Review` |
 
-<details>
-<summary>🗄️ <b>Closed Pull Requests</b> (5)</summary>
+### ❌ Closed Pull Requests
 
 | Repository | Pull Request | Contribution | Status |
 |---|---|---|---|

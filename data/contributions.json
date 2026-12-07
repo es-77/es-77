@@ -1,0 +1,181 @@
+[
+  {
+    "repo": "vercel-labs/skills",
+    "pr": 2957,
+    "title": "Avoid keeping canonical skill when canonical-path agents are targeted",
+    "final": "merged"
+  },
+  {
+    "repo": "zzet/gortex",
+    "pr": 1934,
+    "title": "Recommend workspace_admin reindex command in upgrade follow-ups",
+    "final": "merged"
+  },
+  {
+    "repo": "tradermonty/claude-trading-skills",
+    "pr": 955,
+    "title": "Add McCabe complexity ratchet at max-complexity = 20",
+    "final": "merged"
+  },
+  {
+    "repo": "chrisryugj/kordoc",
+    "pr": 268,
+    "title": "Verify built CLI and library VERSION match package.json",
+    "final": "merged"
+  },
+  {
+    "repo": "prapaa-ai/agav",
+    "pr": 1086,
+    "title": "Add index_only option to read_notebook",
+    "final": "merged"
+  },
+  {
+    "repo": "laravel/framework",
+    "pr": 62787,
+    "title": "Fix @aware resolving distant ancestor data over nearest parent component",
+    "final": "open",
+    "badge": "ci-passing"
+  },
+  {
+    "repo": "mvanhorn/last30days-skill",
+    "pr": 1824,
+    "title": "Relax multi-word X keyword queries on zero results",
+    "final": "open",
+    "badge": "ci-passing"
+  },
+  {
+    "repo": "langchain-ai/langgraphjs",
+    "pr": 3540,
+    "title": "Bind concurrent subagent numeric suffix namespaces in SubagentDiscovery",
+    "final": "open",
+    "badge": "ci-passing"
+  },
+  {
+    "repo": "langchain-ai/langchainjs",
+    "pr": 12452,
+    "title": "Forward fetch and maxBufferSize to @modelcontextprotocol/client transports in mcp-adapters",
+    "final": "open",
+    "badge": "ci-passing"
+  },
+  {
+    "repo": "laravel/go-framework",
+    "pr": 505,
+    "title": "Add Field.Submitted() to read raw request input by exact path segments",
+    "final": "open",
+    "badge": "awaiting-review"
+  },
+  {
+    "repo": "laravel/rust-framework",
+    "pr": 926,
+    "title": "Add case-sensitive starts_with, ends_with, and contains literal matchers across database backends",
+    "final": "open",
+    "badge": "awaiting-review"
+  },
+  {
+    "repo": "vercel-labs/agent-browser",
+    "pr": 2867,
+    "title": "Enable --capture flow in place on attached CDP sessions",
+    "final": "open",
+    "badge": "ci-failing"
+  },
+  {
+    "repo": "jez500/pricebuddy",
+    "pr": 310,
+    "title": "Apply scraper options and store cookies in ProductSourceSearchService",
+    "final": "open",
+    "badge": "review-findings"
+  },
+  {
+    "repo": "apache/airflow",
+    "pr": 78070,
+    "title": "Match ForbiddenWarningsPlugin exclusions across per-distribution node IDs",
+    "final": "open",
+    "badge": "pending-ci"
+  },
+  {
+    "repo": "coreyhaines31/marketingskills",
+    "pr": 1108,
+    "title": "Prohibit fabricating meeting times and booking links in cold-email",
+    "final": "open",
+    "badge": "merge-conflict"
+  },
+  {
+    "repo": "agentscope-ai/agentscope",
+    "pr": 4536,
+    "title": "Keep partially confirmed GoalPipeline participants parked",
+    "final": "open",
+    "badge": "awaiting-review"
+  },
+  {
+    "repo": "SWE-agent/mini-swe-agent",
+    "pr": 1074,
+    "title": "Kill in-container process group on Docker command timeout",
+    "final": "open",
+    "badge": "ci-passing"
+  },
+  {
+    "repo": "phone-harness/phone-harness",
+    "pr": 233,
+    "title": "Validate doctor platform across subcommand and --doctor flag",
+    "final": "open",
+    "badge": "awaiting-review"
+  },
+  {
+    "repo": "mautic/mautic",
+    "pr": 18473,
+    "title": "Fix broken links to .github/CONTRIBUTING.md in MAINTAINERS.md",
+    "final": "open",
+    "badge": "behind-base"
+  },
+  {
+    "repo": "appwrite/appwrite",
+    "pr": 16494,
+    "title": "Fix broken link to .github/scripts/changes.mjs",
+    "final": "open",
+    "badge": "ci-passing"
+  },
+  {
+    "repo": "Tracer-Cloud/opensre",
+    "pr": 7181,
+    "title": "Remove stale link to deleted PERSISTENCE.md",
+    "final": "open",
+    "badge": "ci-passing"
+  },
+  {
+    "repo": "A-poc/RedTeam-Tools",
+    "pr": 23,
+    "title": "Remove duplicate WMIOps TOC entry and close goshs </li> tag",
+    "final": "open",
+    "badge": "awaiting-review"
+  },
+  {
+    "repo": "laravel/framework",
+    "pr": 62770,
+    "title": "Preserve exit code for foreground scheduled commands on Laravel Cloud",
+    "final": "closed"
+  },
+  {
+    "repo": "zhouxiaoka/autoclip",
+    "pr": 795,
+    "title": "Fix broken links to docs/DOCKER.md and docs/STARTUP_GUIDE.md",
+    "final": "closed"
+  },
+  {
+    "repo": "sveltejs/svelte",
+    "pr": 19560,
+    "title": "Keep active batch when {#await} resolves synchronous thenable",
+    "final": "closed"
+  },
+  {
+    "repo": "grokability/snipe-it",
+    "pr": 20214,
+    "title": "Fix malformed features Markdown link",
+    "final": "closed"
+  },
+  {
+    "repo": "Imbad0202/academic-research-skills",
+    "pr": 1226,
+    "title": "Fix broken relative links in literature corpus adapters plan",
+    "final": "closed"
+  }
+]

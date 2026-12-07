@@ -1,0 +1,1838 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" role="img" aria-label="ClickUp-style Kanban board of open-source contributions: 5 merged, 17 open, 5 closed">
+  <style>
+    :root {
+      --bg: #1a1b26;
+      --col: #1f2335;
+      --card: #24283b;
+      --border: #2f334d;
+      --text: #c0caf5;
+      --muted: #7a88b8;
+      --open: #36BCF7;
+      --merged: #a371f7;
+      --closed: #f7768e;
+      --green: #9ece6a;
+      --amber: #e0af68;
+      --orange: #ff9e64;
+      --blue: #7aa2f7;
+      --chip-bg: #1a1e2e;
+      --shadow: #0b0c12;
+      --open-tint: rgba(54, 188, 247, 0.14);
+      --merged-tint: rgba(163, 113, 247, 0.16);
+      --closed-tint: rgba(247, 118, 142, 0.15);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fa;
+        --col: #eaeef2;
+        --card: #ffffff;
+        --border: #d0d7de;
+        --text: #1f2328;
+        --muted: #59636e;
+        --open: #0969da;
+        --merged: #8250df;
+        --closed: #cf222e;
+        --green: #1a7f37;
+        --amber: #9a6700;
+        --orange: #bc4c00;
+        --blue: #0969da;
+        --chip-bg: #f3f4f6;
+        --shadow: #1f2328;
+        --open-tint: rgba(9, 105, 218, 0.12);
+        --merged-tint: rgba(130, 80, 223, 0.13);
+        --closed-tint: rgba(207, 34, 46, 0.12);
+      }
+    }
+    text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .canvas-bg { fill: var(--bg); stroke: var(--border); stroke-width: 1; }
+    .toolbar-bg { fill: var(--col); stroke: var(--border); stroke-width: 1; }
+    .tab-active { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .tab-txt-active { fill: var(--text); font-size: 12px; font-weight: 600; }
+    .tab-txt-muted { fill: var(--muted); font-size: 12px; font-weight: 500; }
+    .pill-bg { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .pill-txt { fill: var(--muted); font-size: 11px; font-weight: 500; }
+    .summary-txt { fill: var(--text); font-size: 12px; font-weight: 600; }
+    .summary-sub { fill: var(--muted); font-size: 11px; font-weight: 500; }
+    .col-bg { fill: var(--col); stroke: var(--border); stroke-width: 1; }
+    .col-title { fill: var(--text); font-size: 11.5px; font-weight: 700; letter-spacing: 0.7px; }
+    .col-count-bg { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .col-count { fill: var(--text); font-size: 11px; font-weight: 700; }
+    .placeholder-box { fill: none; stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .placeholder-txt { fill: var(--muted); font-size: 11.5px; font-weight: 500; }
+    .card-bg { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .card-shadow { fill: var(--shadow); }
+    .repo-initial { fill: #ffffff; font-size: 8.5px; font-weight: 700; }
+    .repo-name { fill: var(--muted); font-size: 10.5px; font-weight: 500; }
+    .pr-chip-bg { fill: var(--chip-bg); stroke: var(--border); stroke-width: 0.8; }
+    .pr-chip-txt {
+      fill: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+    }
+    .card-title { fill: var(--text); font-size: 11px; font-weight: 500; }
+    .chip-open-bg { fill: var(--open-tint); }
+    .chip-open-txt { fill: var(--open); font-size: 9.5px; font-weight: 600; }
+    .chip-merged-bg { fill: var(--merged-tint); }
+    .chip-merged-txt { fill: var(--merged); font-size: 9.5px; font-weight: 600; }
+    .chip-closed-bg { fill: var(--closed-tint); }
+    .chip-closed-txt { fill: var(--closed); font-size: 9.5px; font-weight: 600; }
+    .badge-txt { font-size: 9.5px; font-weight: 600; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        animation-fill-mode: forwards !important;
+      }
+      .board-stage, .summary-bar { opacity: 1 !important; transform: none !important; }
+      .open-list-scroll { transform: translate(0px, 0px) !important; }
+      .ph-merged, .ph-closed { opacity: 0 !important; }
+    }
+    
+    .m0-mover {
+      animation: m0-move 14s linear infinite;
+    }
+    .m0-tilt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: m0-tilt-anim 14s ease-in-out infinite;
+    }
+    .m0-shadow {
+      animation: m0-shadow-anim 14s ease-in-out infinite;
+    }
+    .m0-chip-open {
+      animation: m0-chip-open-anim 14s linear infinite;
+    }
+    .m0-chip-target {
+      animation: m0-chip-target-anim 14s linear infinite;
+    }
+    @keyframes m0-move {
+      0.00% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      14.29% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      15.39% { transform: translate(40.0px, 140.0px); opacity: 1; }
+      18.37% { transform: translate(178.0px, 106.0px); opacity: 1; }
+      21.04% { transform: translate(324.0px, 157.0px); opacity: 1; }
+      22.14% { transform: translate(324.0px, 152.0px); opacity: 1; }
+      100.00% { transform: translate(324.0px, 152.0px); opacity: 1; }
+    }
+    @keyframes m0-tilt-anim {
+      
+      0% { transform: scale(1) rotate(0deg); }
+      14.29% { transform: scale(1) rotate(0deg); }
+      15.39% { transform: scale(1.04) rotate(2.5deg); }
+      18.37% { transform: scale(1.05) rotate(2.8deg); }
+      21.04% { transform: scale(1.01) rotate(-0.8deg); }
+      22.14% { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes m0-shadow-anim {
+      
+      0%, 14.29% { opacity: 0; }
+      15.39%, 18.37% { opacity: 0.45; }
+      22.14%, 100% { opacity: 0; }
+    }
+    @keyframes m0-chip-open-anim {
+      
+      0%, 21.29% { opacity: 1; }
+      23.43%, 100% { opacity: 0; }
+    }
+    @keyframes m0-chip-target-anim {
+      
+      0%, 21.29% { opacity: 0; }
+      23.43%, 100% { opacity: 1; }
+    }
+    .m0-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: m0-pulse-anim 14s ease-out infinite;
+    }
+    @keyframes m0-pulse-anim {
+      0%, 22.14% { opacity: 0; transform: scale(0.98); }
+      22.50% { opacity: 0.9; transform: scale(1); }
+      23.93% { opacity: 0.45; transform: scale(1.045); }
+      26.43%, 100% { opacity: 0; transform: scale(1.07); }
+    }
+    .m1-mover {
+      animation: m1-move 14s linear infinite;
+    }
+    .m1-tilt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: m1-tilt-anim 14s ease-in-out infinite;
+    }
+    .m1-shadow {
+      animation: m1-shadow-anim 14s ease-in-out infinite;
+    }
+    .m1-chip-open {
+      animation: m1-chip-open-anim 14s linear infinite;
+    }
+    .m1-chip-target {
+      animation: m1-chip-target-anim 14s linear infinite;
+    }
+    @keyframes m1-move {
+      0.00% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      14.29% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      16.29% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      21.25% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      22.35% { transform: translate(40.0px, 140.0px); opacity: 1; }
+      25.34% { transform: translate(178.0px, 106.0px); opacity: 1; }
+      28.01% { transform: translate(324.0px, 243.0px); opacity: 1; }
+      29.11% { transform: translate(324.0px, 238.0px); opacity: 1; }
+      100.00% { transform: translate(324.0px, 238.0px); opacity: 1; }
+    }
+    @keyframes m1-tilt-anim {
+      
+      0% { transform: scale(1) rotate(0deg); }
+      21.25% { transform: scale(1) rotate(0deg); }
+      22.35% { transform: scale(1.04) rotate(2.5deg); }
+      25.34% { transform: scale(1.05) rotate(2.8deg); }
+      28.01% { transform: scale(1.01) rotate(-0.8deg); }
+      29.11% { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes m1-shadow-anim {
+      
+      0%, 21.25% { opacity: 0; }
+      22.35%, 25.34% { opacity: 0.45; }
+      29.11%, 100% { opacity: 0; }
+    }
+    @keyframes m1-chip-open-anim {
+      
+      0%, 28.25% { opacity: 1; }
+      30.39%, 100% { opacity: 0; }
+    }
+    @keyframes m1-chip-target-anim {
+      
+      0%, 28.25% { opacity: 0; }
+      30.39%, 100% { opacity: 1; }
+    }
+    .m1-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: m1-pulse-anim 14s ease-out infinite;
+    }
+    @keyframes m1-pulse-anim {
+      0%, 29.11% { opacity: 0; transform: scale(0.98); }
+      29.46% { opacity: 0.9; transform: scale(1); }
+      30.89% { opacity: 0.45; transform: scale(1.045); }
+      33.39%, 100% { opacity: 0; transform: scale(1.07); }
+    }
+    .m2-mover {
+      animation: m2-move 14s linear infinite;
+    }
+    .m2-tilt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: m2-tilt-anim 14s ease-in-out infinite;
+    }
+    .m2-shadow {
+      animation: m2-shadow-anim 14s ease-in-out infinite;
+    }
+    .m2-chip-open {
+      animation: m2-chip-open-anim 14s linear infinite;
+    }
+    .m2-chip-target {
+      animation: m2-chip-target-anim 14s linear infinite;
+    }
+    @keyframes m2-move {
+      0.00% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      14.29% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      16.29% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      21.25% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      23.25% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      28.21% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      29.31% { transform: translate(40.0px, 140.0px); opacity: 1; }
+      32.30% { transform: translate(178.0px, 106.0px); opacity: 1; }
+      34.97% { transform: translate(324.0px, 329.0px); opacity: 1; }
+      36.07% { transform: translate(324.0px, 324.0px); opacity: 1; }
+      100.00% { transform: translate(324.0px, 324.0px); opacity: 1; }
+    }
+    @keyframes m2-tilt-anim {
+      
+      0% { transform: scale(1) rotate(0deg); }
+      28.21% { transform: scale(1) rotate(0deg); }
+      29.31% { transform: scale(1.04) rotate(2.5deg); }
+      32.30% { transform: scale(1.05) rotate(2.8deg); }
+      34.97% { transform: scale(1.01) rotate(-0.8deg); }
+      36.07% { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes m2-shadow-anim {
+      
+      0%, 28.21% { opacity: 0; }
+      29.31%, 32.30% { opacity: 0.45; }
+      36.07%, 100% { opacity: 0; }
+    }
+    @keyframes m2-chip-open-anim {
+      
+      0%, 35.21% { opacity: 1; }
+      37.36%, 100% { opacity: 0; }
+    }
+    @keyframes m2-chip-target-anim {
+      
+      0%, 35.21% { opacity: 0; }
+      37.36%, 100% { opacity: 1; }
+    }
+    .m2-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: m2-pulse-anim 14s ease-out infinite;
+    }
+    @keyframes m2-pulse-anim {
+      0%, 36.07% { opacity: 0; transform: scale(0.98); }
+      36.43% { opacity: 0.9; transform: scale(1); }
+      37.86% { opacity: 0.45; transform: scale(1.045); }
+      40.36%, 100% { opacity: 0; transform: scale(1.07); }
+    }
+    .m3-mover {
+      animation: m3-move 14s linear infinite;
+    }
+    .m3-tilt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: m3-tilt-anim 14s ease-in-out infinite;
+    }
+    .m3-shadow {
+      animation: m3-shadow-anim 14s ease-in-out infinite;
+    }
+    .m3-chip-open {
+      animation: m3-chip-open-anim 14s linear infinite;
+    }
+    .m3-chip-target {
+      animation: m3-chip-target-anim 14s linear infinite;
+    }
+    @keyframes m3-move {
+      0.00% { transform: translate(32.0px, 410.0px); opacity: 1; }
+      14.29% { transform: translate(32.0px, 410.0px); opacity: 1; }
+      16.29% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      21.25% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      23.25% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      28.21% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      30.21% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      35.18% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      36.28% { transform: translate(40.0px, 140.0px); opacity: 1; }
+      39.26% { transform: translate(178.0px, 106.0px); opacity: 1; }
+      41.94% { transform: translate(324.0px, 415.0px); opacity: 1; }
+      43.04% { transform: translate(324.0px, 410.0px); opacity: 1; }
+      100.00% { transform: translate(324.0px, 410.0px); opacity: 1; }
+    }
+    @keyframes m3-tilt-anim {
+      
+      0% { transform: scale(1) rotate(0deg); }
+      35.18% { transform: scale(1) rotate(0deg); }
+      36.28% { transform: scale(1.04) rotate(2.5deg); }
+      39.26% { transform: scale(1.05) rotate(2.8deg); }
+      41.94% { transform: scale(1.01) rotate(-0.8deg); }
+      43.04% { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes m3-shadow-anim {
+      
+      0%, 35.18% { opacity: 0; }
+      36.28%, 39.26% { opacity: 0.45; }
+      43.04%, 100% { opacity: 0; }
+    }
+    @keyframes m3-chip-open-anim {
+      
+      0%, 42.18% { opacity: 1; }
+      44.32%, 100% { opacity: 0; }
+    }
+    @keyframes m3-chip-target-anim {
+      
+      0%, 42.18% { opacity: 0; }
+      44.32%, 100% { opacity: 1; }
+    }
+    .m3-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: m3-pulse-anim 14s ease-out infinite;
+    }
+    @keyframes m3-pulse-anim {
+      0%, 43.04% { opacity: 0; transform: scale(0.98); }
+      43.39% { opacity: 0.9; transform: scale(1); }
+      44.82% { opacity: 0.45; transform: scale(1.045); }
+      47.32%, 100% { opacity: 0; transform: scale(1.07); }
+    }
+    .m4-mover {
+      animation: m4-move 14s linear infinite;
+    }
+    .m4-tilt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: m4-tilt-anim 14s ease-in-out infinite;
+    }
+    .m4-shadow {
+      animation: m4-shadow-anim 14s ease-in-out infinite;
+    }
+    .m4-chip-open {
+      animation: m4-chip-open-anim 14s linear infinite;
+    }
+    .m4-chip-target {
+      animation: m4-chip-target-anim 14s linear infinite;
+    }
+    @keyframes m4-move {
+      0.00% { transform: translate(32.0px, 496.0px); opacity: 1; }
+      14.29% { transform: translate(32.0px, 496.0px); opacity: 1; }
+      16.29% { transform: translate(32.0px, 410.0px); opacity: 1; }
+      21.25% { transform: translate(32.0px, 410.0px); opacity: 1; }
+      23.25% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      28.21% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      30.21% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      35.18% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      37.18% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      42.14% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      43.24% { transform: translate(40.0px, 140.0px); opacity: 1; }
+      46.23% { transform: translate(178.0px, 106.0px); opacity: 1; }
+      48.90% { transform: translate(324.0px, 501.0px); opacity: 1; }
+      50.00% { transform: translate(324.0px, 496.0px); opacity: 1; }
+      100.00% { transform: translate(324.0px, 496.0px); opacity: 1; }
+    }
+    @keyframes m4-tilt-anim {
+      
+      0% { transform: scale(1) rotate(0deg); }
+      42.14% { transform: scale(1) rotate(0deg); }
+      43.24% { transform: scale(1.04) rotate(2.5deg); }
+      46.23% { transform: scale(1.05) rotate(2.8deg); }
+      48.90% { transform: scale(1.01) rotate(-0.8deg); }
+      50.00% { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes m4-shadow-anim {
+      
+      0%, 42.14% { opacity: 0; }
+      43.24%, 46.23% { opacity: 0.45; }
+      50.00%, 100% { opacity: 0; }
+    }
+    @keyframes m4-chip-open-anim {
+      
+      0%, 49.14% { opacity: 1; }
+      51.29%, 100% { opacity: 0; }
+    }
+    @keyframes m4-chip-target-anim {
+      
+      0%, 49.14% { opacity: 0; }
+      51.29%, 100% { opacity: 1; }
+    }
+    .m4-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: m4-pulse-anim 14s ease-out infinite;
+    }
+    @keyframes m4-pulse-anim {
+      0%, 50.00% { opacity: 0; transform: scale(0.98); }
+      50.36% { opacity: 0.9; transform: scale(1); }
+      51.79% { opacity: 0.45; transform: scale(1.045); }
+      54.29%, 100% { opacity: 0; transform: scale(1.07); }
+    }
+    .c0-mover {
+      animation: c0-move 14s linear infinite;
+    }
+    .c0-tilt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: c0-tilt-anim 14s ease-in-out infinite;
+    }
+    .c0-shadow {
+      animation: c0-shadow-anim 14s ease-in-out infinite;
+    }
+    .c0-chip-open {
+      animation: c0-chip-open-anim 14s linear infinite;
+    }
+    .c0-chip-target {
+      animation: c0-chip-target-anim 14s linear infinite;
+    }
+    @keyframes c0-move {
+      0.00% { transform: translate(32.0px, 582.0px); opacity: 1; }
+      14.29% { transform: translate(32.0px, 582.0px); opacity: 1; }
+      16.29% { transform: translate(32.0px, 496.0px); opacity: 1; }
+      21.25% { transform: translate(32.0px, 496.0px); opacity: 1; }
+      23.25% { transform: translate(32.0px, 410.0px); opacity: 1; }
+      28.21% { transform: translate(32.0px, 410.0px); opacity: 1; }
+      30.21% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      35.18% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      37.18% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      42.14% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      44.14% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      50.00% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      50.95% { transform: translate(40.0px, 140.0px); opacity: 1; }
+      53.53% { transform: translate(324.0px, 106.0px); opacity: 1; }
+      55.84% { transform: translate(616.0px, 157.0px); opacity: 1; }
+      56.79% { transform: translate(616.0px, 152.0px); opacity: 1; }
+      100.00% { transform: translate(616.0px, 152.0px); opacity: 1; }
+    }
+    @keyframes c0-tilt-anim {
+      
+      0% { transform: scale(1) rotate(0deg); }
+      50.00% { transform: scale(1) rotate(0deg); }
+      50.95% { transform: scale(1.04) rotate(2.5deg); }
+      53.53% { transform: scale(1.05) rotate(2.8deg); }
+      55.84% { transform: scale(1.01) rotate(-0.8deg); }
+      56.79% { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes c0-shadow-anim {
+      
+      0%, 50.00% { opacity: 0; }
+      50.95%, 53.53% { opacity: 0.45; }
+      56.79%, 100% { opacity: 0; }
+    }
+    @keyframes c0-chip-open-anim {
+      
+      0%, 55.93% { opacity: 1; }
+      58.07%, 100% { opacity: 0; }
+    }
+    @keyframes c0-chip-target-anim {
+      
+      0%, 55.93% { opacity: 0; }
+      58.07%, 100% { opacity: 1; }
+    }
+    .c0-dim {
+      animation: c0-dim-anim 14s ease-out infinite;
+    }
+    @keyframes c0-dim-anim {
+      0%, 56.79% { opacity: 1; }
+      59.29%, 100% { opacity: 0.72; }
+    }
+    .c1-mover {
+      animation: c1-move 14s linear infinite;
+    }
+    .c1-tilt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: c1-tilt-anim 14s ease-in-out infinite;
+    }
+    .c1-shadow {
+      animation: c1-shadow-anim 14s ease-in-out infinite;
+    }
+    .c1-chip-open {
+      animation: c1-chip-open-anim 14s linear infinite;
+    }
+    .c1-chip-target {
+      animation: c1-chip-target-anim 14s linear infinite;
+    }
+    @keyframes c1-move {
+      0.00% { transform: translate(32.0px, 668.0px); opacity: 0; }
+      14.29% { transform: translate(32.0px, 668.0px); opacity: 0; }
+      16.29% { transform: translate(32.0px, 582.0px); opacity: 1; }
+      21.25% { transform: translate(32.0px, 582.0px); opacity: 1; }
+      23.25% { transform: translate(32.0px, 496.0px); opacity: 1; }
+      28.21% { transform: translate(32.0px, 496.0px); opacity: 1; }
+      30.21% { transform: translate(32.0px, 410.0px); opacity: 1; }
+      35.18% { transform: translate(32.0px, 410.0px); opacity: 1; }
+      37.18% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      42.14% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      44.14% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      50.00% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      52.00% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      55.45% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      56.40% { transform: translate(40.0px, 140.0px); opacity: 1; }
+      58.98% { transform: translate(324.0px, 106.0px); opacity: 1; }
+      61.28% { transform: translate(616.0px, 243.0px); opacity: 1; }
+      62.23% { transform: translate(616.0px, 238.0px); opacity: 1; }
+      100.00% { transform: translate(616.0px, 238.0px); opacity: 1; }
+    }
+    @keyframes c1-tilt-anim {
+      
+      0% { transform: scale(1) rotate(0deg); }
+      55.45% { transform: scale(1) rotate(0deg); }
+      56.40% { transform: scale(1.04) rotate(2.5deg); }
+      58.98% { transform: scale(1.05) rotate(2.8deg); }
+      61.28% { transform: scale(1.01) rotate(-0.8deg); }
+      62.23% { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes c1-shadow-anim {
+      
+      0%, 55.45% { opacity: 0; }
+      56.40%, 58.98% { opacity: 0.45; }
+      62.23%, 100% { opacity: 0; }
+    }
+    @keyframes c1-chip-open-anim {
+      
+      0%, 61.38% { opacity: 1; }
+      63.52%, 100% { opacity: 0; }
+    }
+    @keyframes c1-chip-target-anim {
+      
+      0%, 61.38% { opacity: 0; }
+      63.52%, 100% { opacity: 1; }
+    }
+    .c1-dim {
+      animation: c1-dim-anim 14s ease-out infinite;
+    }
+    @keyframes c1-dim-anim {
+      0%, 62.23% { opacity: 1; }
+      64.73%, 100% { opacity: 0.72; }
+    }
+    .c2-mover {
+      animation: c2-move 14s linear infinite;
+    }
+    .c2-tilt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: c2-tilt-anim 14s ease-in-out infinite;
+    }
+    .c2-shadow {
+      animation: c2-shadow-anim 14s ease-in-out infinite;
+    }
+    .c2-chip-open {
+      animation: c2-chip-open-anim 14s linear infinite;
+    }
+    .c2-chip-target {
+      animation: c2-chip-target-anim 14s linear infinite;
+    }
+    @keyframes c2-move {
+      0.00% { transform: translate(32.0px, 754.0px); opacity: 0; }
+      14.29% { transform: translate(32.0px, 754.0px); opacity: 0; }
+      16.29% { transform: translate(32.0px, 668.0px); opacity: 0; }
+      21.25% { transform: translate(32.0px, 668.0px); opacity: 0; }
+      23.25% { transform: translate(32.0px, 582.0px); opacity: 1; }
+      28.21% { transform: translate(32.0px, 582.0px); opacity: 1; }
+      30.21% { transform: translate(32.0px, 496.0px); opacity: 1; }
+      35.18% { transform: translate(32.0px, 496.0px); opacity: 1; }
+      37.18% { transform: translate(32.0px, 410.0px); opacity: 1; }
+      42.14% { transform: translate(32.0px, 410.0px); opacity: 1; }
+      44.14% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      50.00% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      52.00% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      55.45% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      57.45% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      60.89% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      61.84% { transform: translate(40.0px, 140.0px); opacity: 1; }
+      64.42% { transform: translate(324.0px, 106.0px); opacity: 1; }
+      66.73% { transform: translate(616.0px, 329.0px); opacity: 1; }
+      67.68% { transform: translate(616.0px, 324.0px); opacity: 1; }
+      100.00% { transform: translate(616.0px, 324.0px); opacity: 1; }
+    }
+    @keyframes c2-tilt-anim {
+      
+      0% { transform: scale(1) rotate(0deg); }
+      60.89% { transform: scale(1) rotate(0deg); }
+      61.84% { transform: scale(1.04) rotate(2.5deg); }
+      64.42% { transform: scale(1.05) rotate(2.8deg); }
+      66.73% { transform: scale(1.01) rotate(-0.8deg); }
+      67.68% { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes c2-shadow-anim {
+      
+      0%, 60.89% { opacity: 0; }
+      61.84%, 64.42% { opacity: 0.45; }
+      67.68%, 100% { opacity: 0; }
+    }
+    @keyframes c2-chip-open-anim {
+      
+      0%, 66.82% { opacity: 1; }
+      68.96%, 100% { opacity: 0; }
+    }
+    @keyframes c2-chip-target-anim {
+      
+      0%, 66.82% { opacity: 0; }
+      68.96%, 100% { opacity: 1; }
+    }
+    .c2-dim {
+      animation: c2-dim-anim 14s ease-out infinite;
+    }
+    @keyframes c2-dim-anim {
+      0%, 67.68% { opacity: 1; }
+      70.18%, 100% { opacity: 0.72; }
+    }
+    .c3-mover {
+      animation: c3-move 14s linear infinite;
+    }
+    .c3-tilt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: c3-tilt-anim 14s ease-in-out infinite;
+    }
+    .c3-shadow {
+      animation: c3-shadow-anim 14s ease-in-out infinite;
+    }
+    .c3-chip-open {
+      animation: c3-chip-open-anim 14s linear infinite;
+    }
+    .c3-chip-target {
+      animation: c3-chip-target-anim 14s linear infinite;
+    }
+    @keyframes c3-move {
+      0.00% { transform: translate(32.0px, 840.0px); opacity: 0; }
+      14.29% { transform: translate(32.0px, 840.0px); opacity: 0; }
+      16.29% { transform: translate(32.0px, 754.0px); opacity: 0; }
+      21.25% { transform: translate(32.0px, 754.0px); opacity: 0; }
+      23.25% { transform: translate(32.0px, 668.0px); opacity: 0; }
+      28.21% { transform: translate(32.0px, 668.0px); opacity: 0; }
+      30.21% { transform: translate(32.0px, 582.0px); opacity: 1; }
+      35.18% { transform: translate(32.0px, 582.0px); opacity: 1; }
+      37.18% { transform: translate(32.0px, 496.0px); opacity: 1; }
+      42.14% { transform: translate(32.0px, 496.0px); opacity: 1; }
+      44.14% { transform: translate(32.0px, 410.0px); opacity: 1; }
+      50.00% { transform: translate(32.0px, 410.0px); opacity: 1; }
+      52.00% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      55.45% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      57.45% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      60.89% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      62.89% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      66.34% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      67.29% { transform: translate(40.0px, 140.0px); opacity: 1; }
+      69.87% { transform: translate(324.0px, 106.0px); opacity: 1; }
+      72.17% { transform: translate(616.0px, 415.0px); opacity: 1; }
+      73.13% { transform: translate(616.0px, 410.0px); opacity: 1; }
+      100.00% { transform: translate(616.0px, 410.0px); opacity: 1; }
+    }
+    @keyframes c3-tilt-anim {
+      
+      0% { transform: scale(1) rotate(0deg); }
+      66.34% { transform: scale(1) rotate(0deg); }
+      67.29% { transform: scale(1.04) rotate(2.5deg); }
+      69.87% { transform: scale(1.05) rotate(2.8deg); }
+      72.17% { transform: scale(1.01) rotate(-0.8deg); }
+      73.13% { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes c3-shadow-anim {
+      
+      0%, 66.34% { opacity: 0; }
+      67.29%, 69.87% { opacity: 0.45; }
+      73.13%, 100% { opacity: 0; }
+    }
+    @keyframes c3-chip-open-anim {
+      
+      0%, 72.27% { opacity: 1; }
+      74.41%, 100% { opacity: 0; }
+    }
+    @keyframes c3-chip-target-anim {
+      
+      0%, 72.27% { opacity: 0; }
+      74.41%, 100% { opacity: 1; }
+    }
+    .c3-dim {
+      animation: c3-dim-anim 14s ease-out infinite;
+    }
+    @keyframes c3-dim-anim {
+      0%, 73.13% { opacity: 1; }
+      75.62%, 100% { opacity: 0.72; }
+    }
+    .c4-mover {
+      animation: c4-move 14s linear infinite;
+    }
+    .c4-tilt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: c4-tilt-anim 14s ease-in-out infinite;
+    }
+    .c4-shadow {
+      animation: c4-shadow-anim 14s ease-in-out infinite;
+    }
+    .c4-chip-open {
+      animation: c4-chip-open-anim 14s linear infinite;
+    }
+    .c4-chip-target {
+      animation: c4-chip-target-anim 14s linear infinite;
+    }
+    @keyframes c4-move {
+      0.00% { transform: translate(32.0px, 926.0px); opacity: 0; }
+      14.29% { transform: translate(32.0px, 926.0px); opacity: 0; }
+      16.29% { transform: translate(32.0px, 840.0px); opacity: 0; }
+      21.25% { transform: translate(32.0px, 840.0px); opacity: 0; }
+      23.25% { transform: translate(32.0px, 754.0px); opacity: 0; }
+      28.21% { transform: translate(32.0px, 754.0px); opacity: 0; }
+      30.21% { transform: translate(32.0px, 668.0px); opacity: 0; }
+      35.18% { transform: translate(32.0px, 668.0px); opacity: 0; }
+      37.18% { transform: translate(32.0px, 582.0px); opacity: 1; }
+      42.14% { transform: translate(32.0px, 582.0px); opacity: 1; }
+      44.14% { transform: translate(32.0px, 496.0px); opacity: 1; }
+      50.00% { transform: translate(32.0px, 496.0px); opacity: 1; }
+      52.00% { transform: translate(32.0px, 410.0px); opacity: 1; }
+      55.45% { transform: translate(32.0px, 410.0px); opacity: 1; }
+      57.45% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      60.89% { transform: translate(32.0px, 324.0px); opacity: 1; }
+      62.89% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      66.34% { transform: translate(32.0px, 238.0px); opacity: 1; }
+      68.34% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      71.79% { transform: translate(32.0px, 152.0px); opacity: 1; }
+      72.74% { transform: translate(40.0px, 140.0px); opacity: 1; }
+      75.31% { transform: translate(324.0px, 106.0px); opacity: 1; }
+      77.62% { transform: translate(616.0px, 501.0px); opacity: 1; }
+      78.57% { transform: translate(616.0px, 496.0px); opacity: 1; }
+      100.00% { transform: translate(616.0px, 496.0px); opacity: 1; }
+    }
+    @keyframes c4-tilt-anim {
+      
+      0% { transform: scale(1) rotate(0deg); }
+      71.79% { transform: scale(1) rotate(0deg); }
+      72.74% { transform: scale(1.04) rotate(2.5deg); }
+      75.31% { transform: scale(1.05) rotate(2.8deg); }
+      77.62% { transform: scale(1.01) rotate(-0.8deg); }
+      78.57% { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes c4-shadow-anim {
+      
+      0%, 71.79% { opacity: 0; }
+      72.74%, 75.31% { opacity: 0.45; }
+      78.57%, 100% { opacity: 0; }
+    }
+    @keyframes c4-chip-open-anim {
+      
+      0%, 77.71% { opacity: 1; }
+      79.86%, 100% { opacity: 0; }
+    }
+    @keyframes c4-chip-target-anim {
+      
+      0%, 77.71% { opacity: 0; }
+      79.86%, 100% { opacity: 1; }
+    }
+    .c4-dim {
+      animation: c4-dim-anim 14s ease-out infinite;
+    }
+    @keyframes c4-dim-anim {
+      0%, 78.57% { opacity: 1; }
+      81.07%, 100% { opacity: 0.72; }
+    }
+    .open-list-scroll {
+      animation: open-list-move 14s ease-in-out infinite;
+    }
+    @keyframes open-list-move {
+      0.00% { transform: translate(0px, 860.0px); }
+      14.29% { transform: translate(0px, 860.0px); }
+      16.29% { transform: translate(0px, 774.0px); }
+      21.25% { transform: translate(0px, 774.0px); }
+      23.25% { transform: translate(0px, 688.0px); }
+      28.21% { transform: translate(0px, 688.0px); }
+      30.21% { transform: translate(0px, 602.0px); }
+      35.18% { transform: translate(0px, 602.0px); }
+      37.18% { transform: translate(0px, 516.0px); }
+      42.14% { transform: translate(0px, 516.0px); }
+      44.14% { transform: translate(0px, 430.0px); }
+      50.00% { transform: translate(0px, 430.0px); }
+      52.00% { transform: translate(0px, 344.0px); }
+      55.45% { transform: translate(0px, 344.0px); }
+      57.45% { transform: translate(0px, 258.0px); }
+      60.89% { transform: translate(0px, 258.0px); }
+      62.89% { transform: translate(0px, 172.0px); }
+      66.34% { transform: translate(0px, 172.0px); }
+      68.34% { transform: translate(0px, 86.0px); }
+      71.79% { transform: translate(0px, 86.0px); }
+      73.79% { transform: translate(0px, 0.0px); }
+      78.57% { transform: translate(0px, 0.0px); }
+      80.71% { transform: translate(0px, 0.0px); }
+      91.43% { transform: translate(0px, -240.0px); }
+      100.00% { transform: translate(0px, -240.0px); }
+    }
+    .cnt-open-val-27 { animation: cnt-open-val-27-anim 14s linear infinite; }
+    @keyframes cnt-open-val-27-anim { 0.00% { opacity: 1; } 15.29% { opacity: 1; } 15.36% { opacity: 0; } }
+    .cnt-open-val-26 { animation: cnt-open-val-26-anim 14s linear infinite; }
+    @keyframes cnt-open-val-26-anim { 0%, 15.29% { opacity: 0; } 15.36% { opacity: 1; } 22.25% { opacity: 1; } 22.32% { opacity: 0; } }
+    .cnt-open-val-25 { animation: cnt-open-val-25-anim 14s linear infinite; }
+    @keyframes cnt-open-val-25-anim { 0%, 22.25% { opacity: 0; } 22.32% { opacity: 1; } 29.21% { opacity: 1; } 29.29% { opacity: 0; } }
+    .cnt-open-val-24 { animation: cnt-open-val-24-anim 14s linear infinite; }
+    @keyframes cnt-open-val-24-anim { 0%, 29.21% { opacity: 0; } 29.29% { opacity: 1; } 36.18% { opacity: 1; } 36.25% { opacity: 0; } }
+    .cnt-open-val-23 { animation: cnt-open-val-23-anim 14s linear infinite; }
+    @keyframes cnt-open-val-23-anim { 0%, 36.18% { opacity: 0; } 36.25% { opacity: 1; } 43.14% { opacity: 1; } 43.21% { opacity: 0; } }
+    .cnt-open-val-22 { animation: cnt-open-val-22-anim 14s linear infinite; }
+    @keyframes cnt-open-val-22-anim { 0%, 43.14% { opacity: 0; } 43.21% { opacity: 1; } 51.00% { opacity: 1; } 51.07% { opacity: 0; } }
+    .cnt-open-val-21 { animation: cnt-open-val-21-anim 14s linear infinite; }
+    @keyframes cnt-open-val-21-anim { 0%, 51.00% { opacity: 0; } 51.07% { opacity: 1; } 56.45% { opacity: 1; } 56.52% { opacity: 0; } }
+    .cnt-open-val-20 { animation: cnt-open-val-20-anim 14s linear infinite; }
+    @keyframes cnt-open-val-20-anim { 0%, 56.45% { opacity: 0; } 56.52% { opacity: 1; } 61.89% { opacity: 1; } 61.96% { opacity: 0; } }
+    .cnt-open-val-19 { animation: cnt-open-val-19-anim 14s linear infinite; }
+    @keyframes cnt-open-val-19-anim { 0%, 61.89% { opacity: 0; } 61.96% { opacity: 1; } 67.34% { opacity: 1; } 67.41% { opacity: 0; } }
+    .cnt-open-val-18 { animation: cnt-open-val-18-anim 14s linear infinite; }
+    @keyframes cnt-open-val-18-anim { 0%, 67.34% { opacity: 0; } 67.41% { opacity: 1; } 72.79% { opacity: 1; } 72.86% { opacity: 0; } }
+    .cnt-open-val-17 { animation: cnt-open-val-17-anim 14s linear infinite; }
+    @keyframes cnt-open-val-17-anim { 0%, 72.79% { opacity: 0; } 72.86% { opacity: 1; } 100% { opacity: 1; } }
+    .cnt-merged-val-0 { animation: cnt-merged-val-0-anim 14s linear infinite; }
+    @keyframes cnt-merged-val-0-anim { 0.00% { opacity: 1; } 22.07% { opacity: 1; } 22.14% { opacity: 0; } }
+    .cnt-merged-val-1 { animation: cnt-merged-val-1-anim 14s linear infinite; }
+    @keyframes cnt-merged-val-1-anim { 0%, 22.07% { opacity: 0; } 22.14% { opacity: 1; } 29.04% { opacity: 1; } 29.11% { opacity: 0; } }
+    .cnt-merged-val-2 { animation: cnt-merged-val-2-anim 14s linear infinite; }
+    @keyframes cnt-merged-val-2-anim { 0%, 29.04% { opacity: 0; } 29.11% { opacity: 1; } 36.00% { opacity: 1; } 36.07% { opacity: 0; } }
+    .cnt-merged-val-3 { animation: cnt-merged-val-3-anim 14s linear infinite; }
+    @keyframes cnt-merged-val-3-anim { 0%, 36.00% { opacity: 0; } 36.07% { opacity: 1; } 42.96% { opacity: 1; } 43.04% { opacity: 0; } }
+    .cnt-merged-val-4 { animation: cnt-merged-val-4-anim 14s linear infinite; }
+    @keyframes cnt-merged-val-4-anim { 0%, 42.96% { opacity: 0; } 43.04% { opacity: 1; } 49.93% { opacity: 1; } 50.00% { opacity: 0; } }
+    .cnt-merged-val-5 { animation: cnt-merged-val-5-anim 14s linear infinite; }
+    @keyframes cnt-merged-val-5-anim { 0%, 49.93% { opacity: 0; } 50.00% { opacity: 1; } 100% { opacity: 1; } }
+    .cnt-closed-val-0 { animation: cnt-closed-val-0-anim 14s linear infinite; }
+    @keyframes cnt-closed-val-0-anim { 0.00% { opacity: 1; } 56.71% { opacity: 1; } 56.79% { opacity: 0; } }
+    .cnt-closed-val-1 { animation: cnt-closed-val-1-anim 14s linear infinite; }
+    @keyframes cnt-closed-val-1-anim { 0%, 56.71% { opacity: 0; } 56.79% { opacity: 1; } 62.16% { opacity: 1; } 62.23% { opacity: 0; } }
+    .cnt-closed-val-2 { animation: cnt-closed-val-2-anim 14s linear infinite; }
+    @keyframes cnt-closed-val-2-anim { 0%, 62.16% { opacity: 0; } 62.23% { opacity: 1; } 67.61% { opacity: 1; } 67.68% { opacity: 0; } }
+    .cnt-closed-val-3 { animation: cnt-closed-val-3-anim 14s linear infinite; }
+    @keyframes cnt-closed-val-3-anim { 0%, 67.61% { opacity: 0; } 67.68% { opacity: 1; } 73.05% { opacity: 1; } 73.13% { opacity: 0; } }
+    .cnt-closed-val-4 { animation: cnt-closed-val-4-anim 14s linear infinite; }
+    @keyframes cnt-closed-val-4-anim { 0%, 73.05% { opacity: 0; } 73.13% { opacity: 1; } 78.50% { opacity: 1; } 78.57% { opacity: 0; } }
+    .cnt-closed-val-5 { animation: cnt-closed-val-5-anim 14s linear infinite; }
+    @keyframes cnt-closed-val-5-anim { 0%, 78.50% { opacity: 0; } 78.57% { opacity: 1; } 100% { opacity: 1; } }
+    .ph-merged { animation: ph-merged-anim 14s linear infinite; }
+    @keyframes ph-merged-anim {
+      0%, 21.07% { opacity: 0.65; }
+      22.14%, 100% { opacity: 0; }
+    }
+    .ph-closed { animation: ph-closed-anim 14s linear infinite; }
+    @keyframes ph-closed-anim {
+      0%, 55.71% { opacity: 0.65; }
+      56.79%, 100% { opacity: 0; }
+    }
+    .summary-bar { animation: summary-fade 14s ease-in-out infinite; }
+    @keyframes summary-fade {
+      0%, 75.00% { opacity: 0; transform: translateY(4px); }
+      79.64%, 92.86% { opacity: 1; transform: translateY(0px); }
+      98.93%, 100% { opacity: 0; transform: translateY(0px); }
+    }
+    .board-stage { animation: stage-loop 14s ease-in-out infinite; }
+    @keyframes stage-loop {
+      0% { opacity: 0; }
+      2.50%, 93.93% { opacity: 1; }
+      98.93%, 100% { opacity: 0; }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="open-clip">
+      <rect x="26" y="150" width="264" height="524" rx="8"/>
+    </clipPath>
+    <linearGradient id="open-fade-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--col)" stop-opacity="0"/>
+      <stop offset="100%" stop-color="var(--col)" stop-opacity="0.96"/>
+    </linearGradient>
+    <clipPath id="progress-clip">
+      <rect x="650" y="72" width="210" height="7" rx="3.5"/>
+    </clipPath>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0.5" y="0.5" width="899" height="699" rx="14" class="canvas-bg"/>
+
+  <g class="board-stage">
+    <!-- ClickUp-style Toolbar -->
+    <rect x="20" y="16" width="860" height="38" rx="10" class="toolbar-bg"/>
+    <rect x="28" y="21" width="76" height="28" rx="7" class="tab-active"/>
+    <rect x="38" y="30" width="4" height="10" rx="1" fill="var(--open)"/>
+    <rect x="44" y="30" width="4" height="7" rx="1" fill="var(--open)" opacity="0.7"/>
+    <rect x="50" y="30" width="4" height="10" rx="1" fill="var(--open)" opacity="0.45"/>
+    <text x="61" y="39" class="tab-txt-active">Board</text>
+
+    <line x1="120" y1="31" x2="132" y2="31" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="120" y1="35" x2="132" y2="35" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="120" y1="39" x2="132" y2="39" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="139" y="39" class="tab-txt-muted">List</text>
+    <rect x="166" y="26" width="74" height="18" rx="9" class="pill-bg"/>
+    <text x="203" y="38.5" text-anchor="middle" class="pill-txt" font-size="9.5">coming soon</text>
+
+    <rect x="752" y="22" width="120" height="26" rx="13" class="pill-bg"/>
+    <circle cx="766" cy="35" r="3" fill="var(--open)"/>
+    <text x="776" y="39" class="pill-txt">Group by: Status</text>
+
+    <!-- Summary Bar (fades in at Phase 3) -->
+    <g class="summary-bar">
+      <rect x="20" y="61" width="860" height="30" rx="8" class="toolbar-bg"/>
+      <circle cx="36" cy="76" r="4" fill="var(--merged)"/>
+      <text x="46" y="80" class="summary-txt">5 Merged</text>
+      <text x="115" y="80" class="summary-sub">·</text>
+      <circle cx="130" cy="76" r="4" fill="var(--open)"/>
+      <text x="140" y="80" class="summary-txt">17 Open</text>
+      <text x="197" y="80" class="summary-sub">·</text>
+      <circle cx="212" cy="76" r="4" fill="var(--closed)"/>
+      <text x="222" y="80" class="summary-txt">5 Closed</text>
+      <text x="638" y="80" text-anchor="end" class="summary-sub">19% merge rate</text>
+      <rect x="650" y="72" width="210" height="7" rx="3.5" fill="var(--card)"/>
+      <g clip-path="url(#progress-clip)">
+        <rect x="650" y="72" width="38.9" height="7" fill="var(--merged)"/>
+        <rect x="688.9" y="72" width="132.2" height="7" fill="var(--open)"/>
+        <rect x="821.1" y="72" width="38.9" height="7" fill="var(--closed)"/>
+      </g>
+    </g>
+
+    <!-- Column: OPEN -->
+    <g>
+      <rect x="20" y="104" width="276" height="578" rx="12" class="col-bg"/>
+      <circle cx="38" cy="127" r="4.5" fill="var(--open)"/>
+      <text x="50" y="131" class="col-title">OPEN</text>
+      <rect x="94" y="117" width="30" height="20" rx="10" class="col-count-bg"/>
+      <text x="109" y="131" text-anchor="middle" class="col-count cnt-open-val-27">27</text>
+        <text x="109" y="131" text-anchor="middle" class="col-count cnt-open-val-26">26</text>
+        <text x="109" y="131" text-anchor="middle" class="col-count cnt-open-val-25">25</text>
+        <text x="109" y="131" text-anchor="middle" class="col-count cnt-open-val-24">24</text>
+        <text x="109" y="131" text-anchor="middle" class="col-count cnt-open-val-23">23</text>
+        <text x="109" y="131" text-anchor="middle" class="col-count cnt-open-val-22">22</text>
+        <text x="109" y="131" text-anchor="middle" class="col-count cnt-open-val-21">21</text>
+        <text x="109" y="131" text-anchor="middle" class="col-count cnt-open-val-20">20</text>
+        <text x="109" y="131" text-anchor="middle" class="col-count cnt-open-val-19">19</text>
+        <text x="109" y="131" text-anchor="middle" class="col-count cnt-open-val-18">18</text>
+        <text x="109" y="131" text-anchor="middle" class="col-count cnt-open-val-17">17</text>
+      <path d="M272 127 h10 M277 122 v10" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/>
+
+      <g clip-path="url(#open-clip)">
+        <g class="open-list-scroll">
+          
+        <g transform="translate(32, 152)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#f7768e"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">L</text>
+      <text x="31" y="18.2" class="repo-name">laravel/framework</text>
+      <rect x="191.6" y="8" width="50.400000000000006" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="216.8" y="18.2" text-anchor="middle" class="pr-chip-txt">#62787</text>
+      <text x="12" y="34" class="card-title">Fix @aware resolving distant ancestor</text>
+      <text x="12" y="47" class="card-title">data over nearest parent component</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <path d="M190.6 64 l2.5 2.5 l5 -5" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--green)">Passing</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 238)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#2ac3de"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">M</text>
+      <text x="31" y="18.2" class="repo-name">mvanhorn/last30days-skill</text>
+      <rect x="198" y="8" width="44" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="220" y="18.2" text-anchor="middle" class="pr-chip-txt">#1824</text>
+      <text x="12" y="34" class="card-title">Relax multi-word X keyword queries on</text>
+      <text x="12" y="47" class="card-title">zero results</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <path d="M190.6 64 l2.5 2.5 l5 -5" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--green)">Passing</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 324)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#2ac3de"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">L</text>
+      <text x="31" y="18.2" class="repo-name">langchain-ai/langgraphjs</text>
+      <rect x="198" y="8" width="44" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="220" y="18.2" text-anchor="middle" class="pr-chip-txt">#3540</text>
+      <text x="12" y="34" class="card-title">Bind concurrent subagent numeric</text>
+      <text x="12" y="47" class="card-title">suffix namespaces in SubagentDiscovery</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <path d="M190.6 64 l2.5 2.5 l5 -5" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--green)">Passing</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 410)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#ff9e64"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">L</text>
+      <text x="31" y="18.2" class="repo-name">langchain-ai/langchainjs</text>
+      <rect x="191.6" y="8" width="50.400000000000006" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="216.8" y="18.2" text-anchor="middle" class="pr-chip-txt">#12452</text>
+      <text x="12" y="34" class="card-title">Forward fetch and maxBufferSize to</text>
+      <text x="12" y="47" class="card-title">@modelcontextprotocol/client transpor…</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <path d="M190.6 64 l2.5 2.5 l5 -5" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--green)">Passing</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 496)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#a371f7"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">L</text>
+      <text x="31" y="18.2" class="repo-name">laravel/go-framework</text>
+      <rect x="204.4" y="8" width="37.6" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="223.20000000000002" y="18.2" text-anchor="middle" class="pr-chip-txt">#505</text>
+      <text x="12" y="34" class="card-title">Add Field.Submitted() to read raw</text>
+      <text x="12" y="47" class="card-title">request input by exact path segments</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <circle cx="153" cy="64" r="4.5" fill="none" stroke="var(--amber)" stroke-width="1.3"/><path d="M153 62 v2.2 l1.6 1" fill="none" stroke="var(--amber)" stroke-width="1.3" stroke-linecap="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--amber)">Awaiting Review</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 582)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#73daca"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">L</text>
+      <text x="31" y="18.2" class="repo-name">laravel/rust-framework</text>
+      <rect x="204.4" y="8" width="37.6" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="223.20000000000002" y="18.2" text-anchor="middle" class="pr-chip-txt">#926</text>
+      <text x="12" y="34" class="card-title">Add case-sensitive starts_with,</text>
+      <text x="12" y="47" class="card-title">ends_with, and contains literal match…</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <circle cx="153" cy="64" r="4.5" fill="none" stroke="var(--amber)" stroke-width="1.3"/><path d="M153 62 v2.2 l1.6 1" fill="none" stroke="var(--amber)" stroke-width="1.3" stroke-linecap="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--amber)">Awaiting Review</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 668)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#7aa2f7"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">V</text>
+      <text x="31" y="18.2" class="repo-name">vercel-labs/agent-browser</text>
+      <rect x="198" y="8" width="44" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="220" y="18.2" text-anchor="middle" class="pr-chip-txt">#2867</text>
+      <text x="12" y="34" class="card-title">Enable --capture flow in place on</text>
+      <text x="12" y="47" class="card-title">attached CDP sessions</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <circle cx="194.6" cy="64" r="4.5" fill="none" stroke="var(--closed)" stroke-width="1.3"/><line x1="194.6" y1="61.8" x2="194.6" y2="64.5" stroke="var(--closed)" stroke-width="1.3" stroke-linecap="round"/><circle cx="194.6" cy="66.2" r="0.7" fill="var(--closed)"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--closed)">Failing</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 754)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#bb9af7"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">J</text>
+      <text x="31" y="18.2" class="repo-name">jez500/pricebuddy</text>
+      <rect x="204.4" y="8" width="37.6" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="223.20000000000002" y="18.2" text-anchor="middle" class="pr-chip-txt">#310</text>
+      <text x="12" y="34" class="card-title">Apply scraper options and store</text>
+      <text x="12" y="47" class="card-title">cookies in ProductSourceSearchService</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <path d="M149 61.5 h8 v5.2 h-4.5 l-2 1.8 v-1.8 h-1.5 z" fill="none" stroke="var(--orange)" stroke-width="1.25" stroke-linejoin="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--orange)">Review Findings</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 840)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#a371f7"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">A</text>
+      <text x="31" y="18.2" class="repo-name">apache/airflow</text>
+      <rect x="191.6" y="8" width="50.400000000000006" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="216.8" y="18.2" text-anchor="middle" class="pr-chip-txt">#78070</text>
+      <text x="12" y="34" class="card-title">Match ForbiddenWarningsPlugin</text>
+      <text x="12" y="47" class="card-title">exclusions across per-distribution no…</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <path d="M176.5 60.8 h5 M176.5 67.5 h5 M177 60.8 c0 2.5 4 2.5 4 3.35 c0 0.85 -4 0.85 -4 3.35 M181 60.8 c0 2.5 -4 2.5 -4 3.35 c0 0.85 4 0.85 4 3.35" fill="none" stroke="var(--blue)" stroke-width="1.15" stroke-linecap="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--blue)">Pending CI</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 926)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#ff9e64"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">C</text>
+      <text x="31" y="18.2" class="repo-name">coreyhaines31/marketings…</text>
+      <rect x="198" y="8" width="44" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="220" y="18.2" text-anchor="middle" class="pr-chip-txt">#1108</text>
+      <text x="12" y="34" class="card-title">Prohibit fabricating meeting times and</text>
+      <text x="12" y="47" class="card-title">booking links in cold-email</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <circle cx="156.2" cy="61.8" r="1.4" fill="none" stroke="var(--closed)" stroke-width="1.2"/><circle cx="156.2" cy="66.8" r="1.4" fill="none" stroke="var(--closed)" stroke-width="1.2"/><circle cx="160.7" cy="63.2" r="1.4" fill="none" stroke="var(--closed)" stroke-width="1.2"/><path d="M156.2 63.2 v2.2 M156.2 65.2 c0 -1.5 4.5 -0.8 4.5 -2" fill="none" stroke="var(--closed)" stroke-width="1.2"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--closed)">Merge Conflict</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 1012)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#9ece6a"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">A</text>
+      <text x="31" y="18.2" class="repo-name">agentscope-ai/agentscope</text>
+      <rect x="198" y="8" width="44" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="220" y="18.2" text-anchor="middle" class="pr-chip-txt">#4536</text>
+      <text x="12" y="34" class="card-title">Keep partially confirmed GoalPipeline</text>
+      <text x="12" y="47" class="card-title">participants parked</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <circle cx="153" cy="64" r="4.5" fill="none" stroke="var(--amber)" stroke-width="1.3"/><path d="M153 62 v2.2 l1.6 1" fill="none" stroke="var(--amber)" stroke-width="1.3" stroke-linecap="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--amber)">Awaiting Review</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 1098)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#73daca"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">S</text>
+      <text x="31" y="18.2" class="repo-name">SWE-agent/mini-swe-agent</text>
+      <rect x="198" y="8" width="44" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="220" y="18.2" text-anchor="middle" class="pr-chip-txt">#1074</text>
+      <text x="12" y="34" class="card-title">Kill in-container process group on</text>
+      <text x="12" y="47" class="card-title">Docker command timeout</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <path d="M190.6 64 l2.5 2.5 l5 -5" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--green)">Passing</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 1184)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#7aa2f7"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">P</text>
+      <text x="31" y="18.2" class="repo-name">phone-harness/phone-harn…</text>
+      <rect x="204.4" y="8" width="37.6" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="223.20000000000002" y="18.2" text-anchor="middle" class="pr-chip-txt">#233</text>
+      <text x="12" y="34" class="card-title">Validate doctor platform across</text>
+      <text x="12" y="47" class="card-title">subcommand and --doctor flag</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <circle cx="153" cy="64" r="4.5" fill="none" stroke="var(--amber)" stroke-width="1.3"/><path d="M153 62 v2.2 l1.6 1" fill="none" stroke="var(--amber)" stroke-width="1.3" stroke-linecap="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--amber)">Awaiting Review</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 1270)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#7aa2f7"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">M</text>
+      <text x="31" y="18.2" class="repo-name">mautic/mautic</text>
+      <rect x="191.6" y="8" width="50.400000000000006" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="216.8" y="18.2" text-anchor="middle" class="pr-chip-txt">#18473</text>
+      <text x="12" y="34" class="card-title">Fix broken links to</text>
+      <text x="12" y="47" class="card-title">.github/CONTRIBUTING.md in MAINTAINER…</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <path d="M173.8 61 v6 M171.3 64.8 l2.5 2.5 l2.5 -2.5" fill="none" stroke="var(--muted)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--muted)">Behind Base</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 1356)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#a371f7"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">A</text>
+      <text x="31" y="18.2" class="repo-name">appwrite/appwrite</text>
+      <rect x="191.6" y="8" width="50.400000000000006" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="216.8" y="18.2" text-anchor="middle" class="pr-chip-txt">#16494</text>
+      <text x="12" y="34" class="card-title">Fix broken link to</text>
+      <text x="12" y="47" class="card-title">.github/scripts/changes.mjs</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <path d="M190.6 64 l2.5 2.5 l5 -5" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--green)">Passing</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 1442)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#9ece6a"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">T</text>
+      <text x="31" y="18.2" class="repo-name">Tracer-Cloud/opensre</text>
+      <rect x="198" y="8" width="44" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="220" y="18.2" text-anchor="middle" class="pr-chip-txt">#7181</text>
+      <text x="12" y="34" class="card-title">Remove stale link to deleted</text>
+      <text x="12" y="47" class="card-title">PERSISTENCE.md</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <path d="M190.6 64 l2.5 2.5 l5 -5" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--green)">Passing</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        <g transform="translate(32, 1528)">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow " opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#73daca"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">A</text>
+      <text x="31" y="18.2" class="repo-name">A-poc/RedTeam-Tools</text>
+      <rect x="208" y="8" width="34" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="225" y="18.2" text-anchor="middle" class="pr-chip-txt">#23</text>
+      <text x="12" y="34" class="card-title">Remove duplicate WMIOps TOC entry and</text>
+      <text x="12" y="47" class="card-title">close goshs &lt;/li&gt; tag</text>
+      
+    <g class="">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      
+      <g>
+        <circle cx="153" cy="64" r="4.5" fill="none" stroke="var(--amber)" stroke-width="1.3"/><path d="M153 62 v2.2 l1.6 1" fill="none" stroke="var(--amber)" stroke-width="1.3" stroke-linecap="round"/>
+        <text x="240" y="67.5" text-anchor="end" class="badge-txt" fill="var(--amber)">Awaiting Review</text>
+      </g>
+    </g>
+    
+  
+        </g>
+        </g>
+      </g>
+      <!-- Bottom fade mask over clipped OPEN list -->
+      <rect x="24" y="630" width="268" height="46" rx="8" fill="url(#open-fade-grad)" pointer-events="none"/>
+    </g>
+
+    <!-- Column: MERGED -->
+    <g>
+      <rect x="312" y="104" width="276" height="578" rx="12" class="col-bg"/>
+      <circle cx="330" cy="127" r="4.5" fill="var(--merged)"/>
+      <text x="342" y="131" class="col-title">MERGED</text>
+      <rect x="404" y="117" width="26" height="20" rx="10" class="col-count-bg"/>
+      <text x="417" y="131" text-anchor="middle" class="col-count cnt-merged-val-0">0</text>
+        <text x="417" y="131" text-anchor="middle" class="col-count cnt-merged-val-1">1</text>
+        <text x="417" y="131" text-anchor="middle" class="col-count cnt-merged-val-2">2</text>
+        <text x="417" y="131" text-anchor="middle" class="col-count cnt-merged-val-3">3</text>
+        <text x="417" y="131" text-anchor="middle" class="col-count cnt-merged-val-4">4</text>
+        <text x="417" y="131" text-anchor="middle" class="col-count cnt-merged-val-5">5</text>
+      <path d="M564 127 h10 M569 122 v10" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/>
+
+      <g class="ph-merged">
+        <rect x="324" y="152" width="252" height="78" rx="10" class="placeholder-box"/>
+        <text x="450" y="195" text-anchor="middle" class="placeholder-txt">Drop merged PRs here</text>
+      </g>
+    </g>
+
+    <!-- Column: CLOSED -->
+    <g>
+      <rect x="604" y="104" width="276" height="578" rx="12" class="col-bg"/>
+      <circle cx="622" cy="127" r="4.5" fill="var(--closed)"/>
+      <text x="634" y="131" class="col-title">CLOSED</text>
+      <rect x="692" y="117" width="26" height="20" rx="10" class="col-count-bg"/>
+      <text x="705" y="131" text-anchor="middle" class="col-count cnt-closed-val-0">0</text>
+        <text x="705" y="131" text-anchor="middle" class="col-count cnt-closed-val-1">1</text>
+        <text x="705" y="131" text-anchor="middle" class="col-count cnt-closed-val-2">2</text>
+        <text x="705" y="131" text-anchor="middle" class="col-count cnt-closed-val-3">3</text>
+        <text x="705" y="131" text-anchor="middle" class="col-count cnt-closed-val-4">4</text>
+        <text x="705" y="131" text-anchor="middle" class="col-count cnt-closed-val-5">5</text>
+      <path d="M856 127 h10 M861 122 v10" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/>
+
+      <g class="ph-closed">
+        <rect x="616" y="152" width="252" height="78" rx="10" class="placeholder-box"/>
+        <text x="742" y="195" text-anchor="middle" class="placeholder-txt">Drop closed PRs here</text>
+      </g>
+    </g>
+
+    <!-- Unclipped Moving Cards Layer (Merged + Closed) -->
+    <g>
+      
+      <g class="m0-mover">
+        <g class="m0-tilt">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow m0-shadow" opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#7aa2f7"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">V</text>
+      <text x="31" y="18.2" class="repo-name">vercel-labs/skills</text>
+      <rect x="198" y="8" width="44" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="220" y="18.2" text-anchor="middle" class="pr-chip-txt">#2957</text>
+      <text x="12" y="34" class="card-title">Avoid keeping canonical skill when</text>
+      <text x="12" y="47" class="card-title">canonical-path agents are targeted</text>
+      
+    <g class="m0-chip-open">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      <g class="m0-chip-target" opacity="0">
+        <rect x="12" y="57" width="58" height="14" rx="7" class="chip-merged-bg"/>
+        <circle cx="20" cy="61.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <circle cx="20" cy="66.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <circle cx="24" cy="64.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <path d="M20 62.8 v2.4 M20 62.5 c1.5 0 2.8 0.8 3.2 1.6" fill="none" stroke="var(--merged)" stroke-width="1.15"/>
+        <text x="28" y="67.5" class="chip-merged-txt">Merged</text>
+      </g>
+      <text x="240" y="67.5" text-anchor="end" class="badge-txt m0-chip-target" fill="var(--merged)" opacity="0">Merged PR</text>
+    </g>
+    <rect x="-1" y="-1" width="254" height="80" rx="11" fill="none" stroke="var(--merged)" stroke-width="2" class="m0-pulse" opacity="0"/>
+  
+        </g>
+      </g>
+
+      <g class="m1-mover">
+        <g class="m1-tilt">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow m1-shadow" opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#e0af68"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">Z</text>
+      <text x="31" y="18.2" class="repo-name">zzet/gortex</text>
+      <rect x="198" y="8" width="44" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="220" y="18.2" text-anchor="middle" class="pr-chip-txt">#1934</text>
+      <text x="12" y="34" class="card-title">Recommend workspace_admin reindex</text>
+      <text x="12" y="47" class="card-title">command in upgrade follow-ups</text>
+      
+    <g class="m1-chip-open">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      <g class="m1-chip-target" opacity="0">
+        <rect x="12" y="57" width="58" height="14" rx="7" class="chip-merged-bg"/>
+        <circle cx="20" cy="61.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <circle cx="20" cy="66.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <circle cx="24" cy="64.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <path d="M20 62.8 v2.4 M20 62.5 c1.5 0 2.8 0.8 3.2 1.6" fill="none" stroke="var(--merged)" stroke-width="1.15"/>
+        <text x="28" y="67.5" class="chip-merged-txt">Merged</text>
+      </g>
+      <text x="240" y="67.5" text-anchor="end" class="badge-txt m1-chip-target" fill="var(--merged)" opacity="0">Merged PR</text>
+    </g>
+    <rect x="-1" y="-1" width="254" height="80" rx="11" fill="none" stroke="var(--merged)" stroke-width="2" class="m1-pulse" opacity="0"/>
+  
+        </g>
+      </g>
+
+      <g class="m2-mover">
+        <g class="m2-tilt">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow m2-shadow" opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#e0af68"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">T</text>
+      <text x="31" y="18.2" class="repo-name">tradermonty/claude-tradi…</text>
+      <rect x="204.4" y="8" width="37.6" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="223.20000000000002" y="18.2" text-anchor="middle" class="pr-chip-txt">#955</text>
+      <text x="12" y="34" class="card-title">Add McCabe complexity ratchet at</text>
+      <text x="12" y="47" class="card-title">max-complexity = 20</text>
+      
+    <g class="m2-chip-open">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      <g class="m2-chip-target" opacity="0">
+        <rect x="12" y="57" width="58" height="14" rx="7" class="chip-merged-bg"/>
+        <circle cx="20" cy="61.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <circle cx="20" cy="66.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <circle cx="24" cy="64.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <path d="M20 62.8 v2.4 M20 62.5 c1.5 0 2.8 0.8 3.2 1.6" fill="none" stroke="var(--merged)" stroke-width="1.15"/>
+        <text x="28" y="67.5" class="chip-merged-txt">Merged</text>
+      </g>
+      <text x="240" y="67.5" text-anchor="end" class="badge-txt m2-chip-target" fill="var(--merged)" opacity="0">Merged PR</text>
+    </g>
+    <rect x="-1" y="-1" width="254" height="80" rx="11" fill="none" stroke="var(--merged)" stroke-width="2" class="m2-pulse" opacity="0"/>
+  
+        </g>
+      </g>
+
+      <g class="m3-mover">
+        <g class="m3-tilt">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow m3-shadow" opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#ff9e64"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">C</text>
+      <text x="31" y="18.2" class="repo-name">chrisryugj/kordoc</text>
+      <rect x="204.4" y="8" width="37.6" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="223.20000000000002" y="18.2" text-anchor="middle" class="pr-chip-txt">#268</text>
+      <text x="12" y="34" class="card-title">Verify built CLI and library VERSION</text>
+      <text x="12" y="47" class="card-title">match package.json</text>
+      
+    <g class="m3-chip-open">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      <g class="m3-chip-target" opacity="0">
+        <rect x="12" y="57" width="58" height="14" rx="7" class="chip-merged-bg"/>
+        <circle cx="20" cy="61.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <circle cx="20" cy="66.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <circle cx="24" cy="64.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <path d="M20 62.8 v2.4 M20 62.5 c1.5 0 2.8 0.8 3.2 1.6" fill="none" stroke="var(--merged)" stroke-width="1.15"/>
+        <text x="28" y="67.5" class="chip-merged-txt">Merged</text>
+      </g>
+      <text x="240" y="67.5" text-anchor="end" class="badge-txt m3-chip-target" fill="var(--merged)" opacity="0">Merged PR</text>
+    </g>
+    <rect x="-1" y="-1" width="254" height="80" rx="11" fill="none" stroke="var(--merged)" stroke-width="2" class="m3-pulse" opacity="0"/>
+  
+        </g>
+      </g>
+
+      <g class="m4-mover">
+        <g class="m4-tilt">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow m4-shadow" opacity="0"/>
+    <g class="">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#9ece6a"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">P</text>
+      <text x="31" y="18.2" class="repo-name">prapaa-ai/agav</text>
+      <rect x="198" y="8" width="44" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="220" y="18.2" text-anchor="middle" class="pr-chip-txt">#1086</text>
+      <text x="12" y="34" class="card-title">Add index_only option to read_notebook</text>
+      
+      
+    <g class="m4-chip-open">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      <g class="m4-chip-target" opacity="0">
+        <rect x="12" y="57" width="58" height="14" rx="7" class="chip-merged-bg"/>
+        <circle cx="20" cy="61.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <circle cx="20" cy="66.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <circle cx="24" cy="64.5" r="1.3" fill="none" stroke="var(--merged)" stroke-width="1.2"/>
+        <path d="M20 62.8 v2.4 M20 62.5 c1.5 0 2.8 0.8 3.2 1.6" fill="none" stroke="var(--merged)" stroke-width="1.15"/>
+        <text x="28" y="67.5" class="chip-merged-txt">Merged</text>
+      </g>
+      <text x="240" y="67.5" text-anchor="end" class="badge-txt m4-chip-target" fill="var(--merged)" opacity="0">Merged PR</text>
+    </g>
+    <rect x="-1" y="-1" width="254" height="80" rx="11" fill="none" stroke="var(--merged)" stroke-width="2" class="m4-pulse" opacity="0"/>
+  
+        </g>
+      </g>
+
+      <g class="c0-mover">
+        <g class="c0-tilt">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow c0-shadow" opacity="0"/>
+    <g class="c0-dim">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#f7768e"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">L</text>
+      <text x="31" y="18.2" class="repo-name">laravel/framework</text>
+      <rect x="191.6" y="8" width="50.400000000000006" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="216.8" y="18.2" text-anchor="middle" class="pr-chip-txt">#62770</text>
+      <text x="12" y="34" class="card-title">Preserve exit code for foreground</text>
+      <text x="12" y="47" class="card-title">scheduled commands on Laravel Cloud</text>
+      
+    <g class="c0-chip-open">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      <g class="c0-chip-target" opacity="0">
+        <rect x="12" y="57" width="56" height="14" rx="7" class="chip-closed-bg"/>
+        <circle cx="20.5" cy="64" r="3.8" fill="none" stroke="var(--closed)" stroke-width="1.15"/>
+        <path d="M18.8 62.3 l3.4 3.4 M22.2 62.3 l-3.4 3.4" stroke="var(--closed)" stroke-width="1.15" stroke-linecap="round"/>
+        <text x="27" y="67.5" class="chip-closed-txt">Closed</text>
+      </g>
+      <text x="240" y="67.5" text-anchor="end" class="badge-txt c0-chip-target" fill="var(--muted)" opacity="0">Closed PR</text>
+    </g>
+    
+  
+        </g>
+      </g>
+
+      <g class="c1-mover">
+        <g class="c1-tilt">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow c1-shadow" opacity="0"/>
+    <g class="c1-dim">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#73daca"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">Z</text>
+      <text x="31" y="18.2" class="repo-name">zhouxiaoka/autoclip</text>
+      <rect x="204.4" y="8" width="37.6" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="223.20000000000002" y="18.2" text-anchor="middle" class="pr-chip-txt">#795</text>
+      <text x="12" y="34" class="card-title">Fix broken links to docs/DOCKER.md and</text>
+      <text x="12" y="47" class="card-title">docs/STARTUP_GUIDE.md</text>
+      
+    <g class="c1-chip-open">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      <g class="c1-chip-target" opacity="0">
+        <rect x="12" y="57" width="56" height="14" rx="7" class="chip-closed-bg"/>
+        <circle cx="20.5" cy="64" r="3.8" fill="none" stroke="var(--closed)" stroke-width="1.15"/>
+        <path d="M18.8 62.3 l3.4 3.4 M22.2 62.3 l-3.4 3.4" stroke="var(--closed)" stroke-width="1.15" stroke-linecap="round"/>
+        <text x="27" y="67.5" class="chip-closed-txt">Closed</text>
+      </g>
+      <text x="240" y="67.5" text-anchor="end" class="badge-txt c1-chip-target" fill="var(--muted)" opacity="0">Closed PR</text>
+    </g>
+    
+  
+        </g>
+      </g>
+
+      <g class="c2-mover">
+        <g class="c2-tilt">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow c2-shadow" opacity="0"/>
+    <g class="c2-dim">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#9ece6a"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">S</text>
+      <text x="31" y="18.2" class="repo-name">sveltejs/svelte</text>
+      <rect x="191.6" y="8" width="50.400000000000006" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="216.8" y="18.2" text-anchor="middle" class="pr-chip-txt">#19560</text>
+      <text x="12" y="34" class="card-title">Keep active batch when {#await}</text>
+      <text x="12" y="47" class="card-title">resolves synchronous thenable</text>
+      
+    <g class="c2-chip-open">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      <g class="c2-chip-target" opacity="0">
+        <rect x="12" y="57" width="56" height="14" rx="7" class="chip-closed-bg"/>
+        <circle cx="20.5" cy="64" r="3.8" fill="none" stroke="var(--closed)" stroke-width="1.15"/>
+        <path d="M18.8 62.3 l3.4 3.4 M22.2 62.3 l-3.4 3.4" stroke="var(--closed)" stroke-width="1.15" stroke-linecap="round"/>
+        <text x="27" y="67.5" class="chip-closed-txt">Closed</text>
+      </g>
+      <text x="240" y="67.5" text-anchor="end" class="badge-txt c2-chip-target" fill="var(--muted)" opacity="0">Closed PR</text>
+    </g>
+    
+  
+        </g>
+      </g>
+
+      <g class="c3-mover">
+        <g class="c3-tilt">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow c3-shadow" opacity="0"/>
+    <g class="c3-dim">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#7aa2f7"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">G</text>
+      <text x="31" y="18.2" class="repo-name">grokability/snipe-it</text>
+      <rect x="191.6" y="8" width="50.400000000000006" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="216.8" y="18.2" text-anchor="middle" class="pr-chip-txt">#20214</text>
+      <text x="12" y="34" class="card-title">Fix malformed features Markdown link</text>
+      
+      
+    <g class="c3-chip-open">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      <g class="c3-chip-target" opacity="0">
+        <rect x="12" y="57" width="56" height="14" rx="7" class="chip-closed-bg"/>
+        <circle cx="20.5" cy="64" r="3.8" fill="none" stroke="var(--closed)" stroke-width="1.15"/>
+        <path d="M18.8 62.3 l3.4 3.4 M22.2 62.3 l-3.4 3.4" stroke="var(--closed)" stroke-width="1.15" stroke-linecap="round"/>
+        <text x="27" y="67.5" class="chip-closed-txt">Closed</text>
+      </g>
+      <text x="240" y="67.5" text-anchor="end" class="badge-txt c3-chip-target" fill="var(--muted)" opacity="0">Closed PR</text>
+    </g>
+    
+  
+        </g>
+      </g>
+
+      <g class="c4-mover">
+        <g class="c4-tilt">
+          
+    <rect x="2" y="4" width="252" height="78" rx="10" class="card-shadow c4-shadow" opacity="0"/>
+    <g class="c4-dim">
+      <rect x="0" y="0" width="252" height="78" rx="10" class="card-bg"/>
+      <circle cx="19" cy="15" r="7" fill="#2ac3de"/>
+      <text x="19" y="18.2" text-anchor="middle" class="repo-initial">I</text>
+      <text x="31" y="18.2" class="repo-name">Imbad0202/academic-resea…</text>
+      <rect x="198" y="8" width="44" height="15" rx="5" class="pr-chip-bg"/>
+      <text x="220" y="18.2" text-anchor="middle" class="pr-chip-txt">#1226</text>
+      <text x="12" y="34" class="card-title">Fix broken relative links in</text>
+      <text x="12" y="47" class="card-title">literature corpus adapters plan</text>
+      
+    <g class="c4-chip-open">
+      <rect x="12" y="57" width="46" height="14" rx="7" class="chip-open-bg"/>
+      <circle cx="20" cy="64" r="2.5" fill="var(--open)"/>
+      <text x="26" y="67.5" class="chip-open-txt">Open</text>
+    </g>
+      
+      <g class="c4-chip-target" opacity="0">
+        <rect x="12" y="57" width="56" height="14" rx="7" class="chip-closed-bg"/>
+        <circle cx="20.5" cy="64" r="3.8" fill="none" stroke="var(--closed)" stroke-width="1.15"/>
+        <path d="M18.8 62.3 l3.4 3.4 M22.2 62.3 l-3.4 3.4" stroke="var(--closed)" stroke-width="1.15" stroke-linecap="round"/>
+        <text x="27" y="67.5" class="chip-closed-txt">Closed</text>
+      </g>
+      <text x="240" y="67.5" text-anchor="end" class="badge-txt c4-chip-target" fill="var(--muted)" opacity="0">Closed PR</text>
+    </g>
+    
+  
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
