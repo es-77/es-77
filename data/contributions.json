@@ -33,15 +33,13 @@
     "repo": "laravel/framework",
     "pr": 62787,
     "title": "Fix @aware resolving distant ancestor data over nearest parent component",
-    "final": "open",
-    "badge": "ci-passing"
+    "final": "closed"
   },
   {
     "repo": "mvanhorn/last30days-skill",
     "pr": 1824,
     "title": "Relax multi-word X keyword queries on zero results",
-    "final": "open",
-    "badge": "ci-passing"
+    "final": "merged"
   },
   {
     "repo": "langchain-ai/langgraphjs",
@@ -61,22 +59,19 @@
     "repo": "laravel/go-framework",
     "pr": 505,
     "title": "Add Field.Submitted() to read raw request input by exact path segments",
-    "final": "open",
-    "badge": "awaiting-review"
+    "final": "closed"
   },
   {
     "repo": "laravel/rust-framework",
     "pr": 926,
     "title": "Add case-sensitive starts_with, ends_with, and contains literal matchers across database backends",
-    "final": "open",
-    "badge": "awaiting-review"
+    "final": "closed"
   },
   {
     "repo": "vercel-labs/agent-browser",
     "pr": 2867,
     "title": "Enable --capture flow in place on attached CDP sessions",
-    "final": "open",
-    "badge": "ci-failing"
+    "final": "closed"
   },
   {
     "repo": "jez500/pricebuddy",
@@ -96,8 +91,7 @@
     "repo": "coreyhaines31/marketingskills",
     "pr": 1108,
     "title": "Prohibit fabricating meeting times and booking links in cold-email",
-    "final": "open",
-    "badge": "merge-conflict"
+    "final": "merged"
   },
   {
     "repo": "agentscope-ai/agentscope",
@@ -131,15 +125,13 @@
     "repo": "appwrite/appwrite",
     "pr": 16494,
     "title": "Fix broken link to .github/scripts/changes.mjs",
-    "final": "open",
-    "badge": "ci-passing"
+    "final": "merged"
   },
   {
     "repo": "Tracer-Cloud/opensre",
     "pr": 7181,
     "title": "Remove stale link to deleted PERSISTENCE.md",
-    "final": "open",
-    "badge": "ci-passing"
+    "final": "merged"
   },
   {
     "repo": "A-poc/RedTeam-Tools",
