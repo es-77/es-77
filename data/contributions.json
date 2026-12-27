@@ -77,8 +77,7 @@
     "repo": "jez500/pricebuddy",
     "pr": 310,
     "title": "Apply scraper options and store cookies in ProductSourceSearchService",
-    "final": "open",
-    "badge": "review-findings"
+    "final": "merged"
   },
   {
     "repo": "apache/airflow",
